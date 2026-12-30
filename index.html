@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>인천식사 V7 — BETA FINAL</title>
+<title>인천식사 V7 — BETA FINAL (수정본)</title>
 <style>
 :root{
   --primary:#4f46e5;--primary-2:#4338ca;--accent:#10b981;--warn:#f59e0b;--danger:#ef4444;
@@ -23,7 +23,7 @@ body.dark{
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100vh}
-body{font-family:Inter,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg-grad);color:var(--ink);font-size:14px;line-height:1.5}
+body{font-family:Inter,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background-color:#f1f5f9;background-image:var(--bg-grad);color:var(--ink);font-size:14px;line-height:1.5}
 button,input,select,textarea{font:inherit}
 button{border:0;border-radius:var(--radius-sm);padding:9px 14px;font-weight:700;cursor:pointer;transition:transform .12s,filter .12s,background .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(.96)}
@@ -164,13 +164,57 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
 @media(hover:none) and (pointer:coarse){
   .touch-controls{display:flex}
 }
+
+/* ── Persistent Mini Music Bar ── */
+.music-bar{position:fixed;left:244px;right:0;bottom:0;height:56px;background:rgba(15,23,42,.95);backdrop-filter:blur(10px);color:#f1f5f9;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;z-index:130;box-shadow:0 -4px 20px rgba(0,0,0,.22)}
+.music-bar .mb-btn{background:rgba(255,255,255,.1);color:#fff;padding:6px 10px;border-radius:9px;font-size:13px;min-width:34px}
+.music-bar .mb-btn:hover:not(:disabled){background:rgba(99,102,241,.65)}
+.music-bar .mb-btn.active{background:#4f46e5}
+.music-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.music-title{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-sub{font-size:10.5px;color:#94a3b8;white-space:nowrap}
+.music-viz{display:flex;align-items:flex-end;gap:2px;height:20px;width:36px;flex-shrink:0}
+.music-viz i{display:block;width:4px;height:4px;background:linear-gradient(180deg,#38bdf8,#818cf8);border-radius:2px;transition:height .1s ease}
+.music-vol{width:76px;accent-color:#6366f1;cursor:pointer}
+.music-upload{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.1);color:#e2e8f0;border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer}
+.music-upload:hover{background:rgba(16,185,129,.4)}
+
+/* ── Real-Time 2D RPG World ── */
+.rpg-canvas-wrap{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#0f172a;box-shadow:var(--shadow)}
+#rpgCanvas{width:100%;height:auto;aspect-ratio:860/460;display:block;touch-action:none}
+.rpg-hud-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;flex-wrap:wrap}
+.rpg-hud-pill{background:rgba(2,6,23,.72);backdrop-filter:blur(6px);color:#f8fafc;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700}
+.rpg-dialog{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(15,23,42,.94);color:#f8fafc;border:2px solid #6366f1;border-radius:14px;padding:12px 14px;z-index:10;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.rpg-pad{display:none;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px}
+.dpad button{background:var(--soft);color:var(--soft-ink);border:1px solid var(--line);font-size:16px;border-radius:10px;padding:0;touch-action:manipulation}
+.rpg-act-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rpg-act-btns button{width:54px;height:54px;border-radius:14px;font-size:12px;font-weight:800;padding:0;touch-action:manipulation}
+.emote-btn{padding:5px 9px;font-size:14px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+
+/* ── PvP Fighter Additions ── */
+.touch-btn.grd{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:0;width:58px}
+.pvp-room-card{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:6px}
+
+@media(max-width:980px){
+  .music-bar{left:0;bottom:58px;height:52px;padding:0 10px}
+  .music-sub,.music-vol{display:none}
+  .main-area{padding:12px 12px 142px}
+  .rpg-pad{display:flex}
+}
+@media(hover:none) and (pointer:coarse){
+  .rpg-pad{display:flex}
+}
+
 </style>
 </head>
-<body>
+<body style="margin:0;background:#eef2ff;color:#0f172a;font-family:system-ui,'Malgun Gothic',sans-serif">
+<noscript><div style="padding:20px;background:#fef3c7;color:#92400e;text-align:center;font-weight:700">JavaScript를 활성화해 주세요.</div></noscript>
 
 <!-- ══════════════════════ LOGIN SCREEN ══════════════════════ -->
-<section class="login-wrap" id="loginScreen">
-  <div class="login-card">
+<section class="login-wrap" id="loginScreen" style="min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#eef2ff,#f8fafc)">
+  <div class="login-card" style="width:min(440px,100%);background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:24px;padding:30px 26px;text-align:center">
+    <div id="bootCheck" style="margin-bottom:10px;padding:6px 10px;border-radius:8px;background:#dcfce7;color:#166534;font-size:11.5px;font-weight:700">✅ HTML 로드 정상 — 스크립트 확인 중...</div>
     <div class="login-logo">🍱</div>
     <h1 style="margin:0 0 6px">인천식사 <span class="v7-pill">V7 BETA FINAL</span></h1>
     <p class="muted" style="margin:0 0 18px">급식 · 시간표 · 학습 · 2D 격투 · RPG · 펫 · 커뮤니티 통합 플랫폼</p>
@@ -426,13 +470,22 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
       </div>
     </section>
 
-    <!-- ───────── TAB 3: 2D FIGHTER ───────── -->
+    <!-- ───────── TAB 3: 2D FIGHTER & ONLINE 1v1 PVP ───────── -->
     <section class="tabscreen" id="tab-fighter">
       <div class="panel">
         <div class="row between mb-8">
-          <h2 style="margin:0">🥊 2D 격투 몬스터 사냥</h2>
+          <h2 style="margin:0">🥊 2D 격투 · 온라인 1:1 대결</h2>
+          <div class="subtabs" id="fighterModeTabs" style="margin:0">
+            <button class="active" data-fmode="solo" type="button">🤖 싱글 사냥</button>
+            <button data-fmode="pvp" type="button">⚔️ 온라인 1:1 PvP</button>
+          </div>
+        </div>
+
+        <!-- Solo Controls -->
+        <div id="fighterSoloControls" class="row between mb-8">
+          <div class="tiny">PC: A/D(←/→) 이동 · W/↑/Space 점프 · J 공격 · K 스킬(SP) · L 가드</div>
           <div class="row">
-            <select class="field" id="fighterDiff" style="width:130px">
+            <select class="field" id="fighterDiff" style="width:136px">
               <option value="1">Wave 1 · 보통</option>
               <option value="1.5">Wave 2 · 강적</option>
               <option value="2.2">Wave 3 · 보스</option>
@@ -440,24 +493,44 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
             <button class="primary" id="startFighterBtn" type="button">전투 시작 / 리셋</button>
           </div>
         </div>
-        <div class="tiny mb-8">PC: A/D 또는 ←/→ 이동 · W/↑/Space 점프 · J 기본공격 · K 스킬 (모바일은 아래 터치 버튼 사용)</div>
+
+        <!-- PvP Lobby -->
+        <div id="fighterPvpLobby" class="box hidden mb-8">
+          <div class="row between mb-8">
+            <b>⚔️ 실시간 1:1 PvP 매칭 (Firestore Spark 호환)</b>
+            <span class="chip" id="pvpStatusChip">대기 중</span>
+          </div>
+          <div class="row mb-8">
+            <button class="primary sm" id="pvpCreateBtn" type="button">방 만들기 (코드 생성)</button>
+            <input class="field" id="pvpCodeInput" placeholder="방 코드 (예: AB12)" maxlength="6" style="width:130px;text-transform:uppercase">
+            <button class="accent sm" id="pvpJoinBtn" type="button">코드로 참가</button>
+            <button class="danger sm hidden" id="pvpLeaveBtn" type="button">방 나가기/기권</button>
+            <button class="ghost sm" id="pvpRefreshBtn" type="button">목록 갱신</button>
+          </div>
+          <div class="tiny mb-8" id="pvpRoomInfo">방을 만들거나 아래 대기 방에 참가하세요. (로그인 필요 · 비회원은 싱글 사냥 이용)</div>
+          <div id="pvpRoomList" style="max-height:130px;overflow:auto"></div>
+        </div>
+
         <div class="fighter-wrap">
           <canvas class="fighter-canvas" id="fighterCanvas" width="860" height="360"></canvas>
           <div class="fighter-overlay hidden" id="fighterResultOverlay">
             <div>
-              <h2 id="fResultTitle" style="font-size:28px;margin:0 0 8px">전투 종료</h2>
+              <h2 id="fResultTitle" style="font-size:30px;margin:0 0 8px">전투 종료</h2>
               <p id="fResultMeta" style="margin:0 0 16px;font-size:14px"></p>
               <button class="primary" id="fRetryBtn" type="button">다시 도전하기</button>
             </div>
           </div>
         </div>
+
         <div class="row between mt-8">
-          <div class="chip">내 HP: <b id="fHp">100/100</b></div>
-          <div class="chip">몬스터 HP: <b id="eHp">200/200</b></div>
+          <div class="chip">P1 HP: <b id="fHp">100/100</b> · SP <b id="fSp">100</b></div>
+          <div class="chip">⏱️ <b id="fRoundTimer">99</b>s · 콤보 <b id="fCombo">0</b></div>
+          <div class="chip">상대 HP: <b id="eHp">200/200</b></div>
           <div class="chip">스킬 CD: <b id="fCd">0.0s</b></div>
-          <div class="chip">데미지 기록: <b id="fDmgTotal">0</b></div>
+          <div class="chip">데미지: <b id="fDmgTotal">0</b></div>
           <div class="chip" id="fDrop">드롭: -</div>
         </div>
+
         <div class="touch-controls" id="touchControls">
           <div class="touch-pad">
             <button class="touch-btn" data-key="left" type="button">◀</button>
@@ -465,6 +538,7 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
             <button class="touch-btn" data-key="jump" type="button">▲</button>
           </div>
           <div class="touch-pad">
+            <button class="touch-btn grd" data-key="guard" type="button">가드</button>
             <button class="touch-btn atk" data-key="attack" type="button">공격</button>
             <button class="touch-btn skl" data-key="skill" type="button">스킬</button>
           </div>
@@ -472,38 +546,84 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
       </div>
     </section>
 
-    <!-- ───────── TAB 4: RPG ───────── -->
+    <!-- ───────── TAB 4: REAL-TIME 2D ONLINE RPG ───────── -->
     <section class="tabscreen" id="tab-rpg">
-      <div class="layout">
-        <div class="panel">
-          <h2>🗡️ 아인크라드 급식던전 (독립 RPG)</h2>
-          <div class="row mb-12">
-            <input class="field" id="rpgNameInput" placeholder="캐릭터 이름" maxlength="16" style="max-width:170px">
-            <button class="primary sm" id="saveRpgNameBtn" type="button">이름 저장</button>
-            <span class="chip" id="rpgSummary">Lv.1 · ATK 15 · DEF 5</span>
-            <span class="chip" id="rpgHpChip">HP 100/100</span>
+      <div class="layout" style="grid-template-columns:minmax(0,1.9fr) minmax(260px,.8fr)">
+        <div class="panel" style="padding:14px">
+          <div class="row between mb-8">
+            <h2 style="margin:0">🗡️ 아인크라드 급식던전 — 2D 온라인 RPG</h2>
+            <div class="row">
+              <span class="chip" id="rpgSyncBadge">오프라인 연습 모드</span>
+              <span class="chip" id="rpgOnlineCount">접속자 1명</span>
+            </div>
           </div>
-          <div class="rpg-map" id="rpgMapGrid"></div>
-          <div class="grid3 mt-8">
-            <button class="ghost sm" id="npcQuestBtn" type="button">👨‍🍳 퀘스트 셰프</button>
-            <button class="ghost sm" id="npcBlacksmithBtn" type="button">⚒️ 대장장이 NPC</button>
-            <button class="ghost sm" id="npcHealerBtn" type="button">🍲 회복 셰프 (HP 회복)</button>
+
+          <div class="rpg-map" id="rpgMapGrid" style="margin:6px 0 8px"></div>
+
+          <div class="rpg-canvas-wrap">
+            <canvas id="rpgCanvas" width="860" height="460"></canvas>
+            <div class="rpg-hud-top">
+              <div class="rpg-hud-pill" id="rpgHudPlayer">Lv.1 급식전사 · HP 100/100 · EXP 0/100</div>
+              <div class="rpg-hud-pill" id="rpgHudZone">급식실 입구</div>
+            </div>
+            <div class="rpg-dialog hidden" id="rpgDialogBox">
+              <div class="row between mb-8">
+                <b id="rpgDialogTitle">NPC</b>
+                <button class="ghost sm" id="rpgDialogCloseBtn" type="button">닫기</button>
+              </div>
+              <div id="rpgDialogText" class="tiny" style="color:#e2e8f0;margin-bottom:10px;white-space:pre-line"></div>
+              <div class="row" id="rpgDialogActions"></div>
+            </div>
           </div>
-          <div class="box mt-8" id="rpgNpcBox">NPC를 선택해 대화하거나 던전을 탐험하세요.</div>
-          <div class="row mt-12">
-            <button class="primary" id="rpgExploreBtn" type="button">🗺️ 선택 구역 탐험 & 전투</button>
-            <button class="warn" id="rpgEnhanceBtn" type="button">⚒️ 무기 강화</button>
-            <button class="soft" id="rpgArmorEnhanceBtn" type="button">🛡️ 방어구 강화</button>
+
+          <div class="row between mt-8">
+            <div class="tiny">이동: WASD/방향키 · 공격: J/Space · 스킬: K · NPC대화: E</div>
+            <div class="row">
+              <button class="emote-btn" data-emote="👋" type="button" title="인사">👋</button>
+              <button class="emote-btn" data-emote="⚔️" type="button" title="전투">⚔️</button>
+              <button class="emote-btn" data-emote="🍖" type="button" title="급식">🍖</button>
+              <button class="emote-btn" data-emote="❤️" type="button" title="하트">❤️</button>
+            </div>
           </div>
-          <div class="tiny mt-8" id="rpgEnhanceInfo">강화 비용 및 확률 계산 중...</div>
-          <div class="box mt-8" id="rpgLog" style="min-height:92px;white-space:pre-line">모험을 시작해 주세요.</div>
+
+          <div class="rpg-pad" id="rpgTouchPad">
+            <div class="dpad">
+              <div></div><button data-rkey="up" type="button">▲</button><div></div>
+              <button data-rkey="left" type="button">◀</button>
+              <button data-rkey="down" type="button">▼</button>
+              <button data-rkey="right" type="button">▶</button>
+            </div>
+            <div class="rpg-act-btns">
+              <button class="soft" data-rkey="interact" type="button">대화</button>
+              <button class="danger" data-rkey="attack" type="button">공격</button>
+              <button class="warn" data-rkey="skill" type="button">스킬</button>
+            </div>
+          </div>
         </div>
 
         <div class="panel">
-          <h2>🎒 장비 & 인벤토리</h2>
-          <div id="rpgEquipView" class="box mb-12"></div>
-          <h3>보유 아이템 / 강화석</h3>
-          <div id="rpgInventoryView" class="box" style="max-height:240px;overflow:auto">비어 있음</div>
+          <h2 style="margin-bottom:8px">🎒 캐릭터 · 장비 · 강화</h2>
+          <div class="row mb-8">
+            <input class="field grow" id="rpgNameInput" placeholder="캐릭터 이름" maxlength="16">
+            <button class="primary sm" id="saveRpgNameBtn" type="button">저장</button>
+          </div>
+          <div class="chip wide mb-8" id="rpgSummary" style="justify-content:center">Lv.1 · ATK 15 · DEF 5</div>
+          <div class="chip wide mb-8" id="rpgHpChip" style="justify-content:center">HP 100/100</div>
+          <div id="rpgEquipView" class="box mb-8 tiny"></div>
+          <div class="row mb-8">
+            <button class="warn sm grow" id="rpgEnhanceBtn" type="button">⚒️ 무기 강화</button>
+            <button class="soft sm grow" id="rpgArmorEnhanceBtn" type="button">🛡️ 방어구 강화</button>
+          </div>
+          <div class="tiny mb-8" id="rpgEnhanceInfo">강화 비용 계산 중...</div>
+          <div class="row mb-8">
+            <button class="ghost sm grow" id="npcQuestBtn" type="button">👨‍🍳 퀘스트</button>
+            <button class="ghost sm grow" id="npcBlacksmithBtn" type="button">⚒️ 대장장이</button>
+            <button class="ghost sm grow" id="npcHealerBtn" type="button">🍲 회복</button>
+          </div>
+          <div class="box tiny mb-8" id="rpgNpcBox">맵 위 NPC 근처에서 E 또는 버튼을 눌러 대화하세요.</div>
+          <h3 style="margin:8px 0 6px">인벤토리</h3>
+          <div id="rpgInventoryView" class="box tiny" style="max-height:130px;overflow:auto">비어 있음</div>
+          <div class="box tiny mt-8" id="rpgLog" style="max-height:95px;overflow:auto;white-space:pre-line">월드 입장 준비 완료.</div>
         </div>
       </div>
     </section>
@@ -606,7 +726,7 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
           <h2 style="margin:0">👑 관리자 · 시스템 캐시 콘솔</h2>
           <span class="chip" id="adminRoleLabel">ROLE</span>
         </div>
-        <div class="info-banner" id="adminScopeBanner">권한은 Firebase Auth Custom Claim(<code>admin</code> / <code>super_admin</code>), Cloud Functions, Firestore Security Rules로 3중 검증됩니다.</div>
+        <div class="info-banner" id="adminScopeBanner">권한은 Firebase Auth Custom Claim(<code>admin</code> / <code>super_admin</code>) 및 Firestore Security Rules로 검증됩니다. <b>Spark 무료 플랜</b>에서는 사용자 조회/목록, 단일 코인 조정(<code>super_admin</code>), 서버 캐시 갱신이 Firestore 직접 호출로 동작하며, Auth 계정 정지·Custom Claims 변경·전체 일괄 초기화·불변 감사 로그는 <b>Blaze(Cloud Functions)</b>가 필요합니다.</div>
 
         <div class="subtabs" id="adminSubtabs">
           <button class="active" data-aview="users" type="button">👥 사용자 관리</button>
@@ -623,7 +743,11 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
             <button class="ghost" id="listUsersBtn" type="button">전체 목록 새로고침</button>
           </div>
           <div id="userLookupResult" class="box mb-12 tiny">조회 결과: -</div>
-          <div id="userListBox" class="box tbl-wrap">목록 조회 버튼을 눌러 주세요. (Cloud Functions 필요)</div>
+          <div class="row between mb-8">
+            <label class="tiny row" style="cursor:pointer"><input type="checkbox" id="sparkDirectMode" checked> Spark 호환 모드 (Firestore 직접 조회 우선)</label>
+            <span class="chip" id="userSourceBadge">조회 대기</span>
+          </div>
+          <div id="userListBox" class="box tbl-wrap">목록 조회 버튼을 눌러 주세요. (Spark에서는 Firestore 직접 조회)</div>
         </div>
 
         <!-- Economy & Cache (super_admin only) -->
@@ -693,7 +817,27 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
         </div>
       </div>
     </section>
-  </main>
+  </div>
+</div>
+
+<!-- Persistent Mini Music Player Bar -->
+<div class="music-bar hidden" id="musicBar">
+  <div class="music-info">
+    <div class="music-viz" id="musicViz"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div style="min-width:0">
+      <div class="music-title" id="musicTitle">🎵 로파이 공부 BGM</div>
+      <div class="music-sub" id="musicSub">내장 Web Audio 신디사이저</div>
+    </div>
+  </div>
+  <div class="row" style="gap:5px;flex-wrap:nowrap">
+    <button class="mb-btn" id="musicPrevBtn" type="button" title="이전 곡">⏮</button>
+    <button class="mb-btn active" id="musicPlayBtn" type="button" title="재생/일시정지">▶</button>
+    <button class="mb-btn" id="musicNextBtn" type="button" title="다음 곡">⏭</button>
+    <button class="mb-btn active" id="musicLoopBtn" type="button" title="반복 재생">🔁</button>
+    <button class="mb-btn" id="musicMuteBtn" type="button" title="음소거">🔊</button>
+    <input class="music-vol" id="musicVolSlider" type="range" min="0" max="1" step="0.02" value="0.35">
+    <label class="music-upload" title="내 MP3/WAV 파일 추가">📂<input type="file" id="musicFileInput" accept="audio/*" hidden></label>
+  </div>
 </div>
 
 <!-- Mobile Bottom Navigation -->
@@ -710,18 +854,36 @@ table.tbl th{background:var(--soft);color:var(--soft-ink);font-weight:700}
 
 <div class="toast-wrap" id="toastWrap"></div>
 
+<script>
+// ───────────────────────── Safe Storage & Early Error Guard ─────────────────────────
+function safeStorageGet(k) {
+  try { return window.localStorage.getItem(k); } catch (_) { return null; }
+}
+function safeStorageSet(k, v) {
+  try { window.localStorage.setItem(k, v); } catch (_) {}
+}
+function safeStorageRemove(k) {
+  try { window.localStorage.removeItem(k); } catch (_) {}
+}
+function safeStorageKeys() {
+  try { return Object.keys(window.localStorage); } catch (_) { return []; }
+}
+(function(){
+  var bc = document.getElementById("bootCheck");
+  if (bc) bc.textContent = "✅ HTML · JS 기본 실행 정상 (로그인 가능)";
+})();
+window.addEventListener("error", function(ev) {
+  var msg = document.getElementById("loginMessage");
+  if (msg && !msg.textContent) msg.textContent = "실행 오류: " + (ev.message || "알 수 없는 오류");
+});
+window.addEventListener("unhandledrejection", function(ev) {
+  var reason = ev.reason && (ev.reason.message || String(ev.reason));
+  if (reason && reason.indexOf("gstatic.com") !== -1) return;
+  var msg = document.getElementById("loginMessage");
+  if (msg && !msg.textContent) msg.textContent = "비동기 오류: " + (reason || "알 수 없는 오류");
+});
+</script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
-  getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  signOut, GoogleAuthProvider, signInWithPopup, getIdTokenResult
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection,
-  getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
-
 // ───────────────────────── Preserved Config ─────────────────────────
 const CONFIG = {
   FIREBASE_API_KEY: "AIzaSyB7C5QW4JOR5lzbYnugMBCVgUQ-CQEOvKY",
@@ -736,17 +898,46 @@ const CONFIG = {
   DEFAULT_SCHOOL_CODE: "7310150"
 };
 
-const app = initializeApp({
-  apiKey: CONFIG.FIREBASE_API_KEY,
-  authDomain: CONFIG.FIREBASE_AUTH_DOMAIN,
-  projectId: CONFIG.FIREBASE_PROJECT_ID,
-  storageBucket: CONFIG.FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: CONFIG.FIREBASE_MESSAGING_SENDER_ID,
-  appId: CONFIG.FIREBASE_APP_ID
-});
-const auth = getAuth(app);
-const db = getFirestore(app);
-const functions = getFunctions(app, "asia-northeast3");
+// Resilient Firebase dynamic bindings (prevents blank page when CDN is blocked/offline)
+let fbReady = false;
+let app = null, auth = null, db = null, functions = null;
+let onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, getIdTokenResult;
+let doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp;
+let httpsCallable;
+
+async function initFirebase() {
+  try {
+    const [appMod, authMod, fsMod, fnMod] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js")
+    ]);
+    ({ onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, getIdTokenResult } = authMod);
+    ({ doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp } = fsMod);
+    ({ httpsCallable } = fnMod);
+
+    app = appMod.initializeApp({
+      apiKey: CONFIG.FIREBASE_API_KEY,
+      authDomain: CONFIG.FIREBASE_AUTH_DOMAIN,
+      projectId: CONFIG.FIREBASE_PROJECT_ID,
+      storageBucket: CONFIG.FIREBASE_STORAGE_BUCKET,
+      messagingSenderId: CONFIG.FIREBASE_MESSAGING_SENDER_ID,
+      appId: CONFIG.FIREBASE_APP_ID
+    });
+    auth = authMod.getAuth(app);
+    db = fsMod.getFirestore(app);
+    functions = fnMod.getFunctions(app, "asia-northeast3");
+    fbReady = true;
+    attachAuthObserver();
+  } catch (err) {
+    fbReady = false;
+    const msg = document.getElementById("loginMessage");
+    if (msg) msg.textContent = "Firebase CDN에 연결할 수 없습니다(오프라인/미리보기 환경). [비회원 둘러보기]로 화면과 내장 기능을 체험할 수 있습니다.";
+    const cf = document.getElementById("cfStatusText");
+    if (cf) cf.textContent = "Firebase: 오프라인/미연결";
+  }
+}
 
 // ───────────────────────── Core Helpers & Security ─────────────────────────
 const $ = id => document.getElementById(id);
@@ -867,10 +1058,10 @@ let reportTarget = null;
 let functionsAvailable = null; // null=unknown, true/false
 
 // ───────────────────────── Theme ─────────────────────────
-if (localStorage.getItem("v7_dark") === "1") document.body.classList.add("dark");
+if (safeStorageGet("v7_dark") === "1") document.body.classList.add("dark");
 $("darkBtn").onclick = () => {
   document.body.classList.toggle("dark");
-  localStorage.setItem("v7_dark", document.body.classList.contains("dark") ? "1" : "0");
+  safeStorageSet("v7_dark", document.body.classList.contains("dark") ? "1" : "0");
 };
 
 // ───────────────────────── Navigation ─────────────────────────
@@ -889,8 +1080,16 @@ function switchTab(tabId) {
 
   if (tabId === "fighter") {
     startFighterLoop();
+    if (fighterMode === "pvp") refreshPvpRooms();
   } else {
     stopFighterLoop();
+  }
+  if (tabId === "rpg") {
+    startRpgLoop();
+    subscribeRpgPresence();
+  } else {
+    stopRpgLoop();
+    unsubscribeRpgPresence();
   }
   if (tabId === "community") {
     loadPosts();
@@ -928,6 +1127,9 @@ function resetAppState() {
   if (unsubChat) { unsubChat(); unsubChat = null; }
   if (unsubNotices) { unsubNotices(); unsubNotices = null; }
   stopFighterLoop();
+  stopRpgLoop();
+  unsubscribeRpgPresence();
+  leavePvpRoom(true);
   if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
 
   role = "";
@@ -968,6 +1170,12 @@ $("loginForm").onsubmit = async e => {
   btn.dataset.busy = "1";
   btn.disabled = true;
   $("loginMessage").textContent = "";
+  if (!fbReady) {
+    $("loginMessage").textContent = "Firebase 연결 대기 중이거나 오프라인 환경입니다. [비회원 둘러보기]를 눌러 주세요.";
+    btn.dataset.busy = "0";
+    btn.disabled = false;
+    return;
+  }
   try {
     const em = $("email").value.trim();
     const pw = $("password").value;
@@ -982,6 +1190,7 @@ $("loginForm").onsubmit = async e => {
 };
 
 $("googleButton").onclick = withButtonLock($("googleButton"), async () => {
+  if (!fbReady) { $("loginMessage").textContent = "Firebase 미연결 상태입니다."; return; }
   try {
     await signInWithPopup(auth, new GoogleAuthProvider());
   } catch (err) {
@@ -995,6 +1204,7 @@ $("guestButton").onclick = () => {
   $("loginScreen").classList.add("hidden");
   $("appScreen").classList.remove("hidden");
   $("mobileNav").classList.remove("hidden");
+  $("musicBar").classList.remove("hidden");
   $("syncHint").textContent = "비회원 모드 (저장 불가)";
   switchTab("meal");
   renderAll();
@@ -1009,12 +1219,14 @@ $("logoutBtn").onclick = async () => {
     resetAppState();
     $("appScreen").classList.add("hidden");
     $("mobileNav").classList.add("hidden");
+    $("musicBar").classList.add("hidden");
     $("loginScreen").classList.remove("hidden");
     return;
   }
   await signOut(auth);
 };
 
+function attachAuthObserver() {
 onAuthStateChanged(auth, async user => {
   if (isGuest) return;
   resetAppState();
@@ -1022,6 +1234,7 @@ onAuthStateChanged(auth, async user => {
   if (!user) {
     $("appScreen").classList.add("hidden");
     $("mobileNav").classList.add("hidden");
+    $("musicBar").classList.add("hidden");
     $("loginScreen").classList.remove("hidden");
     return;
   }
@@ -1034,6 +1247,7 @@ onAuthStateChanged(auth, async user => {
   $("loginScreen").classList.add("hidden");
   $("appScreen").classList.remove("hidden");
   $("mobileNav").classList.remove("hidden");
+  $("musicBar").classList.remove("hidden");
 
   await loadUserAndGame();
   await syncCacheVersion();
@@ -1042,21 +1256,26 @@ onAuthStateChanged(auth, async user => {
   renderAll();
   initTimerLoop();
 });
+}
 
 async function loadUserAndGame() {
   if (!currentUser) return;
   const savedSchool = (() => {
-    try { return JSON.parse(localStorage.getItem(uidStorageKey("v7_tmp_school")) || "null"); } catch { return null; }
+    try { return JSON.parse(safeStorageGet(uidStorageKey("v7_tmp_school")) || "null"); } catch { return null; }
   })();
   try {
-    const uSnap = await getDoc(doc(db, "users", currentUser.uid));
+    const uRef = doc(db, "users", currentUser.uid);
+    const uSnap = await getDoc(uRef);
+    const baseIdentity = { uid: currentUser.uid, email: currentUser.email || "", lastLoginAt: serverTimestamp() };
     if (uSnap.exists()) {
-      profile = { ...createDefaultProfile(), ...uSnap.data() };
+      profile = { ...createDefaultProfile(), ...uSnap.data(), uid: currentUser.uid, email: currentUser.email || uSnap.data().email || "" };
       if (profile.schoolCode && profile.schoolName) {
         school = { code: profile.schoolCode, name: profile.schoolName, office: profile.schoolOffice || CONFIG.NEIS_EDUCATION_CODE };
       }
-    } else if (savedSchool?.code) {
-      school = savedSchool;
+      await setDoc(uRef, baseIdentity, { merge: true }).catch(() => {});
+    } else {
+      if (savedSchool?.code) school = savedSchool;
+      await setDoc(uRef, { ...baseIdentity, status: "active" }, { merge: true }).catch(() => {});
     }
     if (!profile.name) {
       $("obSchool").value = school.name;
@@ -1097,6 +1316,8 @@ $("saveOnboardingBtn").onclick = withButtonLock($("saveOnboardingBtn"), async ()
   if (!currentUser) return;
   profile = {
     ...profile,
+    uid: currentUser.uid,
+    email: currentUser.email || "",
     name: $("obName").value.trim() || "학생",
     schoolName: $("obSchool").value.trim() || school.name || CONFIG.DEFAULT_SCHOOL,
     schoolCode: school.code,
@@ -1127,16 +1348,17 @@ async function saveNonEconomyGamePatch(patch) {
 }
 
 async function syncCacheVersion() {
+  if (!fbReady) return;
   try {
     const s = await getDoc(doc(db, "cacheMeta", "app"));
     const ver = s.data()?.cacheVersion || "v7-base";
     $("cacheVersionText").textContent = `서버 캐시: ${ver}`;
-    const localVer = localStorage.getItem("v7_cache_ver");
+    const localVer = safeStorageGet("v7_cache_ver");
     if (localVer && localVer !== ver) {
-      Object.keys(localStorage).filter(k => k.startsWith("v7_tmp_")).forEach(k => localStorage.removeItem(k));
+      safeStorageKeys().filter(k => k.startsWith("v7_tmp_")).forEach(k => safeStorageRemove(k));
       toast("서버 캐시가 갱신되어 앱 임시 데이터를 동기화했습니다.", "ok");
     }
-    localStorage.setItem("v7_cache_ver", ver);
+    safeStorageSet("v7_cache_ver", ver);
   } catch (_) {
     $("cacheVersionText").textContent = "서버 캐시: 확인 불가";
   }
@@ -1205,7 +1427,7 @@ $("searchSchoolBtn").onclick = withButtonLock($("searchSchoolBtn"), async () => 
         profile.schoolCode = school.code;
         profile.schoolOffice = school.office;
         if (s.SCHUL_KND_SC_NM) profile.schoolType = s.SCHUL_KND_SC_NM;
-        try { localStorage.setItem(uidStorageKey("v7_tmp_school"), JSON.stringify(school)); } catch {}
+        try { safeStorageSet(uidStorageKey("v7_tmp_school"), JSON.stringify(school)); } catch {}
         if (currentUser && !isGuest) {
           await setDoc(doc(db, "users", currentUser.uid), {
             schoolName: school.name, schoolCode: school.code, schoolOffice: school.office, schoolType: profile.schoolType
@@ -1342,6 +1564,7 @@ document.querySelectorAll("#mealStars .star-btn").forEach(btn => {
 });
 
 async function loadMealReviews() {
+  if (!fbReady) { $("mealReviewList").textContent = "오프라인/비회원 모드 (리뷰 미연결)"; return; }
   const key = `${school.code}_${ymd(mealDate)}`;
   try {
     const q = query(collection(db, "mealReviews"), where("mealKey", "==", key));
@@ -1473,10 +1696,10 @@ function generateMathProblem(g, unit, pts) {
 }
 
 function genQuiz() {
-  const subj = $("subjectSel").value;
-  const g = $("gradeSel").value;
-  const unit = $("unitSel").value;
-  const pts = Number($("pointSel").value);
+  const subj = $("subjectSel").value || "수학";
+  const g = $("gradeSel").value || "초6";
+  const unit = $("unitSel").value || "연산";
+  const pts = Number($("pointSel").value) || 3;
   const sessionId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
   if (subj === "수학") {
@@ -1485,7 +1708,7 @@ function genQuiz() {
     $("quizChoices").classList.add("hidden");
     $("quizInputRow").classList.remove("hidden");
   } else {
-    const pool = CURATED_BANK[subj] || [];
+    const pool = CURATED_BANK[subj] || CURATED_BANK["과학"];
     const pick = pool.find(x => x.pts === pts) || pool[Math.floor(Math.random() * pool.length)];
     currentQ = { sessionId, subject: subj, unit: subj, pts: pick.pts, type: "choice", q: `[${g}·${subj}·${pick.pts}점] ${pick.q}`, choices: pick.choices, ans: pick.ans, sol: pick.sol };
     $("quizInputRow").classList.add("hidden");
@@ -1596,11 +1819,11 @@ const REQ_MS = 20 * 60 * 1000;
 let timerState = { running: false, acc: 0, lastWall: Date.now() };
 function loadTimerState() {
   try {
-    timerState = JSON.parse(localStorage.getItem(uidStorageKey("v7_tmp_timer")) || "null") || { running: false, acc: 0, lastWall: Date.now() };
+    timerState = JSON.parse(safeStorageGet(uidStorageKey("v7_tmp_timer")) || "null") || { running: false, acc: 0, lastWall: Date.now() };
   } catch { timerState = { running: false, acc: 0, lastWall: Date.now() }; }
 }
 function saveTimerState() {
-  try { localStorage.setItem(uidStorageKey("v7_tmp_timer"), JSON.stringify(timerState)); } catch {}
+  try { safeStorageSet(uidStorageKey("v7_tmp_timer"), JSON.stringify(timerState)); } catch {}
 }
 function tickTimer() {
   const now = Date.now();
@@ -1649,18 +1872,263 @@ $("claimTimerBtn").onclick = withButtonLock($("claimTimerBtn"), async () => {
   tickTimer();
 });
 
-// ───────────────────────── TAB 3: 2D FIGHTER ─────────────────────────
+// ───────────────────────── BUILT-IN MUSIC PLAYER (Web Audio API + Local File) ─────────────────────────
+const BUILTIN_TRACKS = [
+  { id: "lofi", title: "로파이 공부 BGM", sub: "차분한 코드 · 집중 비트", bpm: 78, freqs: [[261.6, 329.6, 392.0, 493.9], [220.0, 261.6, 329.6, 392.0], [174.6, 220.0, 261.6, 329.6], [196.0, 246.9, 293.7, 392.0]], wave: "triangle", bass: [130.8, 110.0, 87.3, 98.0], drum: true },
+  { id: "rpg", title: "아인크라드 던전 BGM", sub: "판타지 RPG 신스 멜로디", bpm: 112, freqs: [[293.7, 349.2, 440.0], [233.1, 293.7, 349.2], [261.6, 329.6, 392.0], [220.0, 277.2, 329.6]], wave: "sawtooth", bass: [146.8, 116.5, 130.8, 110.0], drum: false },
+  { id: "battle", title: "격투 배틀 BGM", sub: "박진감 넘치는 아레나 테마", bpm: 142, freqs: [[329.6, 493.9], [293.7, 440.0], [261.6, 392.0], [329.6, 493.9]], wave: "square", bass: [82.4, 73.4, 65.4, 82.4], drum: true },
+  { id: "lunch", title: "급식실 휴식 BGM", sub: "밝고 경쾌한 칠 그루브", bpm: 96, freqs: [[349.2, 440.0, 523.3], [392.0, 493.9, 587.3], [329.6, 392.0, 493.9], [261.6, 329.6, 392.0]], wave: "sine", bass: [174.6, 196.0, 164.8, 130.8], drum: true }
+];
+
+const MusicPlayer = {
+  tracks: [...BUILTIN_TRACKS],
+  idx: 0,
+  playing: false,
+  loop: true,
+  vol: Number(safeStorageGet("v7_music_vol") ?? "0.35"),
+  muted: safeStorageGet("v7_music_mute") === "1",
+  ctx: null,
+  master: null,
+  stepTimer: null,
+  vizTimer: null,
+  step: 0,
+  audioEl: null,
+
+  initUI() {
+    $("musicVolSlider").value = String(this.vol);
+    this.renderMeta();
+    $("musicPlayBtn").onclick = () => this.toggle();
+    $("musicPrevBtn").onclick = () => this.switchTrack((this.idx - 1 + this.tracks.length) % this.tracks.length, true);
+    $("musicNextBtn").onclick = () => this.switchTrack((this.idx + 1) % this.tracks.length, true);
+    $("musicLoopBtn").onclick = () => {
+      this.loop = !this.loop;
+      $("musicLoopBtn").classList.toggle("active", this.loop);
+      if (this.audioEl) this.audioEl.loop = this.loop;
+    };
+    $("musicMuteBtn").onclick = () => {
+      this.muted = !this.muted;
+      safeStorageSet("v7_music_mute", this.muted ? "1" : "0");
+      this.applyVolume();
+      this.renderMeta();
+    };
+    $("musicVolSlider").oninput = e => {
+      this.vol = Number(e.target.value);
+      this.muted = this.vol === 0;
+      safeStorageSet("v7_music_vol", String(this.vol));
+      safeStorageSet("v7_music_mute", this.muted ? "1" : "0");
+      this.applyVolume();
+      this.renderMeta();
+    };
+    $("musicFileInput").onchange = e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      this.tracks.push({ id: "local_" + Date.now(), title: f.name, sub: "로컬 업로드 음원", isLocal: true, url });
+      this.switchTrack(this.tracks.length - 1, true);
+      toast(`음원 추가됨: ${f.name}`, "ok");
+    };
+  },
+
+  ensureAudioCtx() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = this.muted ? 0 : this.vol;
+      this.master.connect(this.ctx.destination);
+    }
+    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    return true;
+  },
+
+  applyVolume() {
+    const v = this.muted ? 0 : this.vol;
+    if (this.master && this.ctx) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.04);
+    if (this.audioEl) this.audioEl.volume = v;
+  },
+
+  renderMeta() {
+    const tr = this.tracks[this.idx];
+    $("musicTitle").textContent = `${this.playing ? "🎶" : "🎵"} ${tr.title}`;
+    $("musicSub").textContent = tr.sub;
+    $("musicPlayBtn").textContent = this.playing ? "⏸" : "▶";
+    $("musicMuteBtn").textContent = this.muted ? "🔇" : "🔊";
+  },
+
+  switchTrack(newIdx, autoPlay = false) {
+    this.stop();
+    this.idx = newIdx;
+    this.step = 0;
+    this.renderMeta();
+    if (autoPlay) this.play();
+  },
+
+  toggle() {
+    if (this.playing) this.stop();
+    else this.play();
+  },
+
+  play() {
+    const tr = this.tracks[this.idx];
+    this.playing = true;
+    this.renderMeta();
+    if (tr.isLocal) {
+      if (!this.audioEl) {
+        this.audioEl = new Audio();
+        this.audioEl.onended = () => {
+          if (!this.loop) this.switchTrack((this.idx + 1) % this.tracks.length, true);
+        };
+      }
+      this.audioEl.src = tr.url;
+      this.audioEl.loop = this.loop;
+      this.audioEl.volume = this.muted ? 0 : this.vol;
+      this.audioEl.play().catch(() => toast("브라우저에서 오디오 재생이 차단되었습니다.", "warn"));
+    } else if (this.ensureAudioCtx()) {
+      const beatMs = Math.round((60 / tr.bpm) * 1000);
+      this.playSynthStep(tr);
+      this.stepTimer = setInterval(() => this.playSynthStep(tr), beatMs);
+    }
+    this.startViz();
+  },
+
+  stop() {
+    this.playing = false;
+    if (this.stepTimer) { clearInterval(this.stepTimer); this.stepTimer = null; }
+    if (this.audioEl) { this.audioEl.pause(); }
+    this.stopViz();
+    this.renderMeta();
+  },
+
+  playSynthStep(tr) {
+    if (!this.ctx || !this.master) return;
+    const now = this.ctx.currentTime;
+    const barIdx = Math.floor(this.step / 4) % tr.freqs.length;
+    const beatInBar = this.step % 4;
+    const chord = tr.freqs[barIdx];
+
+    // Soft chord on beat 0 & 2
+    if (beatInBar === 0 || beatInBar === 2) {
+      chord.forEach(freq => {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        const filt = this.ctx.createBiquadFilter();
+        osc.type = tr.wave;
+        osc.frequency.value = freq;
+        filt.type = "lowpass";
+        filt.frequency.value = tr.id === "battle" ? 1800 : 1050;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.06 / chord.length, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        osc.connect(filt); filt.connect(g); g.connect(this.master);
+        osc.start(now); osc.stop(now + 0.6);
+      });
+    }
+
+    // Bass note
+    const bOsc = this.ctx.createOscillator();
+    const bG = this.ctx.createGain();
+    bOsc.type = "triangle";
+    bOsc.frequency.value = tr.bass[barIdx];
+    bG.gain.setValueAtTime(0.0001, now);
+    bG.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+    bG.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    bOsc.connect(bG); bG.connect(this.master);
+    bOsc.start(now); bOsc.stop(now + 0.38);
+
+    // Kick/hat percussive pulse
+    if (tr.drum && beatInBar % 2 === 0) {
+      const kOsc = this.ctx.createOscillator();
+      const kG = this.ctx.createGain();
+      kOsc.type = "sine";
+      kOsc.frequency.setValueAtTime(135, now);
+      kOsc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+      kG.gain.setValueAtTime(0.14, now);
+      kG.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+      kOsc.connect(kG); kG.connect(this.master);
+      kOsc.start(now); kOsc.stop(now + 0.14);
+    }
+
+    // Top melody arpeggio
+    const mFreq = chord[this.step % chord.length] * 2;
+    const mOsc = this.ctx.createOscillator();
+    const mG = this.ctx.createGain();
+    mOsc.type = "sine";
+    mOsc.frequency.value = mFreq;
+    mG.gain.setValueAtTime(0.0001, now);
+    mG.gain.exponentialRampToValueAtTime(0.04, now + 0.02);
+    mG.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+    mOsc.connect(mG); mG.connect(this.master);
+    mOsc.start(now); mOsc.stop(now + 0.28);
+
+    this.step++;
+  },
+
+  startViz() {
+    this.stopViz();
+    const bars = document.querySelectorAll("#musicViz i");
+    this.vizTimer = setInterval(() => {
+      bars.forEach(b => {
+        b.style.height = this.playing && !this.muted ? `${4 + Math.floor(Math.random() * 16)}px` : "4px";
+      });
+    }, 120);
+  },
+  stopViz() {
+    if (this.vizTimer) { clearInterval(this.vizTimer); this.vizTimer = null; }
+    document.querySelectorAll("#musicViz i").forEach(b => { b.style.height = "4px"; });
+  }
+};
+MusicPlayer.initUI();
+
+// ───────────────────────── TAB 3: UPGRADED 2D FIGHTER & ONLINE 1v1 PVP ─────────────────────────
 const fCanvas = $("fighterCanvas");
 const fCtx = fCanvas.getContext("2d");
 const fKeys = {};
-const touchState = { left: false, right: false, jump: false, attack: false, skill: false };
+const touchState = { left: false, right: false, jump: false, attack: false, skill: false, guard: false };
+let fighterMode = "solo"; // "solo" | "pvp"
 let floatingTexts = [];
-let fState = { px: 120, py: 270, vx: 0, vy: 0, hp: 100, maxHp: 100, atk: 20, def: 4, cd: 0, hitFlash: 0, ex: 660, ey: 260, ehp: 200, emax: 200, eAtk: 10, eCooldown: 60, dmgDealt: 0, active: false };
+let fSparks = [];
+let fShake = 0;
+let fProjectiles = [];
+let fCombo = 0;
+let fRoundTimer = 99;
+let fTimerAcc = 0;
+
+let fState = {
+  px: 140, py: 262, vx: 0, vy: 0, facing: 1, hp: 100, maxHp: 100, sp: 100, atk: 20, def: 4,
+  cd: 0, swing: 0, hitFlash: 0, guard: false, action: "idle",
+  ex: 680, ey: 262, eVx: 0, eVy: 0, eFacing: -1, ehp: 200, emax: 200, eSp: 100, eAtk: 11, eCooldown: 55, eSwing: 0, eHitFlash: 0, eGuard: false,
+  dmgDealt: 0, active: false
+};
+
+// PvP Online State
+let pvpRoomCode = "";
+let pvpRole = ""; // "host" | "guest"
+let unsubPvpRoom = null;
+let unsubPvpList = null;
+let pvpLastWrite = 0;
+let pvpSeq = 0;
+let pvpProcessedOppSeq = 0;
+
+document.querySelectorAll("#fighterModeTabs button").forEach(btn => {
+  btn.onclick = () => {
+    fighterMode = btn.dataset.fmode;
+    document.querySelectorAll("#fighterModeTabs button").forEach(b => b.classList.toggle("active", b === btn));
+    $("fighterSoloControls").classList.toggle("hidden", fighterMode !== "solo");
+    $("fighterPvpLobby").classList.toggle("hidden", fighterMode !== "pvp");
+    if (fighterMode === "pvp") {
+      fState.active = false;
+      refreshPvpRooms();
+    } else {
+      leavePvpRoom(true);
+    }
+  };
+});
 
 window.addEventListener("keydown", e => {
   if (activeTab !== "fighter") return;
   const k = e.key.toLowerCase();
-  if (["arrowleft","arrowright","arrowup"," "].includes(k)) e.preventDefault();
+  if (["arrowleft", "arrowright", "arrowup", " "].includes(k)) e.preventDefault();
   fKeys[k] = true;
 });
 window.addEventListener("keyup", e => { fKeys[e.key.toLowerCase()] = false; });
@@ -1675,224 +2143,808 @@ document.querySelectorAll("#touchControls [data-key]").forEach(btn => {
   btn.addEventListener("pointerleave", up);
 });
 
-function spawnDmgText(x, y, text, color) {
-  floatingTexts.push({ x, y, text, color, life: 42 });
+function spawnDmgText(x, y, text, color) { floatingTexts.push({ x, y, text, color, life: 42 }); }
+function spawnSparks(x, y, color, count = 10) {
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = 2 + Math.random() * 5;
+    fSparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5, color, life: 22 });
+  }
 }
 
-function resetFighter() {
-  const mult = Number($("fighterDiff").value) || 1;
+function resetFighter(isPvpStart = false) {
+  const mult = isPvpStart ? 1 : (Number($("fighterDiff").value) || 1);
   const atk = 20 + (game.rpg.weaponLv || 0) * 4 + ((game.inventory || []).includes("sword_v7") ? 8 : 0);
   const def = 4 + (game.rpg.armorLv || 0) * 2;
+  const startPx = (isPvpStart && pvpRole === "guest") ? 680 : 140;
+  const startEx = (isPvpStart && pvpRole === "guest") ? 140 : 680;
   fState = {
-    px: 120, py: 270, vx: 0, vy: 0, hp: 100, maxHp: 100, atk, def, cd: 0, hitFlash: 0,
-    ex: 660, ey: 260, ehp: Math.round(200 * mult), emax: Math.round(200 * mult),
-    eAtk: Math.round(11 * mult), eCooldown: 55, dmgDealt: 0, active: true
+    px: startPx, py: 262, vx: 0, vy: 0, facing: startPx < startEx ? 1 : -1,
+    hp: 100, maxHp: 100, sp: 100, atk, def, cd: 0, swing: 0, hitFlash: 0, guard: false, action: "idle",
+    ex: startEx, ey: 262, eVx: 0, eVy: 0, eFacing: startEx < startPx ? 1 : -1,
+    ehp: isPvpStart ? 100 : Math.round(200 * mult), emax: isPvpStart ? 100 : Math.round(200 * mult),
+    eSp: 100, eAtk: Math.round(11 * mult), eCooldown: 55, eSwing: 0, eHitFlash: 0, eGuard: false,
+    dmgDealt: 0, active: true
   };
-  floatingTexts = [];
+  floatingTexts = []; fSparks = []; fProjectiles = []; fCombo = 0; fRoundTimer = 99; fTimerAcc = 0; fShake = 0;
+  pvpProcessedOppSeq = 0;
   $("fighterResultOverlay").classList.add("hidden");
-  $("fDrop").textContent = "드롭: 전투 중";
+  $("fDrop").textContent = isPvpStart ? `PvP 방: ${pvpRoomCode}` : "드롭: 전투 중";
   startFighterLoop();
 }
-$("startFighterBtn").onclick = resetFighter;
-$("fRetryBtn").onclick = resetFighter;
+$("startFighterBtn").onclick = () => resetFighter(false);
+$("fRetryBtn").onclick = () => {
+  if (fighterMode === "pvp" && pvpRoomCode && fbReady) {
+    rematchPvp();
+  } else {
+    resetFighter(false);
+  }
+};
 
-function endFighterBattle(win) {
+function endFighterBattle(win, reason = "") {
+  if (!fState.active) return;
   fState.active = false;
-  const mult = Number($("fighterDiff").value) || 1;
   $("fighterResultOverlay").classList.remove("hidden");
-  $("fResultTitle").textContent = win ? "🎉 승리!" : "💥 패배";
-  $("fResultMeta").textContent = `총 데미지: ${fState.dmgDealt} · 남은 HP: ${fState.hp}/${fState.maxHp}`;
+  $("fResultTitle").textContent = win ? "🎉 VICTORY!" : "💥 DEFEAT";
+  $("fResultMeta").textContent = `${reason ? reason + " · " : ""}총 데미지: ${fState.dmgDealt} · 남은 HP: ${fState.hp}/${fState.maxHp}`;
 
-  if (win) {
+  if (win && fighterMode === "solo") {
+    const mult = Number($("fighterDiff").value) || 1;
     const actionId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    if (currentUser && !isGuest) {
+    if (fbReady && currentUser && !isGuest) {
       httpsCallable(functions, "grantGameReward")({ actionId, source: "fighter", difficulty: mult })
         .then(r => {
-          game.coins = r.data.coins;
-          game.xp = r.data.xp;
-          $("fDrop").textContent = `보상: +${r.data.coinGain}🪙 +${r.data.xpGain}XP (서버 검증)`;
+          game.coins = r.data.coins; game.xp = r.data.xp;
+          $("fDrop").textContent = `보상: +${r.data.coinGain}🪙 +${r.data.xpGain}XP (서버)`;
           updateHeader();
         })
-        .catch(err => {
-          $("fDrop").textContent = "보상 미지급 (함수 미배포)";
-          toast(explainCallableError(err, "grantGameReward"), "warn");
-        });
+        .catch(() => { $("fDrop").textContent = "승리! (Spark 모드 보상 미적립)"; });
     } else {
-      $("fDrop").textContent = "비회원 모드 (보상 미저장)";
+      $("fDrop").textContent = "승리! (비회원/오프라인 모드)";
     }
   }
 }
 
+// ── PvP Room Matchmaking (Firestore Spark Compatible) ──
+function randomRoomCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+async function refreshPvpRooms() {
+  const box = $("pvpRoomList");
+  if (!fbReady || !currentUser || isGuest) {
+    box.textContent = "로그인 후 온라인 1:1 PvP 방 목록을 볼 수 있습니다.";
+    return;
+  }
+  if (unsubPvpList) { unsubPvpList(); unsubPvpList = null; }
+  const q = query(collection(db, "pvpRooms"), where("status", "==", "waiting"), limit(12));
+  unsubPvpList = onSnapshot(q, snap => {
+    if (snap.empty) { box.textContent = "현재 대기 중인 방이 없습니다. 새 방을 만들어 보세요!"; return; }
+    box.innerHTML = snap.docs.map(d => {
+      const r = d.data();
+      return `<div class="pvp-room-card">
+        <span><b>[${escapeHtml(d.id)}]</b> ${escapeHtml(r.hostName || "전사")} (Lv.${r.hostLv || 1})</span>
+        <button class="accent sm" data-pvp-join="${escapeHtml(d.id)}" type="button">참가</button>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-pvp-join]").forEach(btn => {
+      btn.onclick = () => joinPvpRoom(btn.dataset.pvpJoin);
+    });
+  }, () => { box.textContent = "방 목록 조회 실패 (규칙/네트워크 확인)"; });
+}
+$("pvpRefreshBtn").onclick = refreshPvpRooms;
+
+$("pvpCreateBtn").onclick = withButtonLock($("pvpCreateBtn"), async () => {
+  if (!fbReady || !currentUser || isGuest) return toast("로그인 후 이용 가능합니다.", "warn");
+  await leavePvpRoom(true);
+  const code = randomRoomCode();
+  const lv = Math.floor((game.xp || 0) / 100) + 1;
+  await setDoc(doc(db, "pvpRooms", code), {
+    hostUid: currentUser.uid, hostName: profile.name || "전사", hostLv: lv,
+    guestUid: "", guestName: "", status: "waiting",
+    hostState: { x: 140, y: 262, facing: 1, hp: 100, sp: 100, action: "idle", seq: 0, hitDmg: 0, hitSeq: 0 },
+    guestState: { x: 680, y: 262, facing: -1, hp: 100, sp: 100, action: "idle", seq: 0, hitDmg: 0, hitSeq: 0 },
+    updatedAt: serverTimestamp()
+  });
+  pvpRoomCode = code; pvpRole = "host";
+  $("pvpLeaveBtn").classList.remove("hidden");
+  $("pvpStatusChip").textContent = `방 대기: ${code}`;
+  $("pvpRoomInfo").textContent = `방 코드 [${code}] 생성 완료! 상대가 참가하면 자동으로 전투가 시작됩니다.`;
+  subscribePvpRoom(code);
+});
+
+async function joinPvpRoom(codeRaw) {
+  const code = String(codeRaw || "").trim().toUpperCase();
+  if (!code) return toast("방 코드를 입력해 주세요.", "warn");
+  if (!fbReady || !currentUser || isGuest) return toast("로그인 필요", "warn");
+  const ref = doc(db, "pvpRooms", code);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return toast("존재하지 않는 방 코드입니다.", "err");
+  const data = snap.data();
+  if (data.hostUid === currentUser.uid) return toast("본인이 만든 방입니다.", "warn");
+  if (data.status !== "waiting") return toast("이미 진행 중인 방입니다.", "warn");
+
+  await updateDoc(ref, { guestUid: currentUser.uid, guestName: profile.name || "도전자", status: "playing", updatedAt: serverTimestamp() });
+  pvpRoomCode = code; pvpRole = "guest";
+  $("pvpLeaveBtn").classList.remove("hidden");
+  subscribePvpRoom(code);
+}
+$("pvpJoinBtn").onclick = () => joinPvpRoom($("pvpCodeInput").value);
+
+function subscribePvpRoom(code) {
+  if (unsubPvpRoom) { unsubPvpRoom(); unsubPvpRoom = null; }
+  unsubPvpRoom = onSnapshot(doc(db, "pvpRooms", code), snap => {
+    if (!snap.exists()) {
+      toast("방이 종료되었습니다.", "warn");
+      leavePvpRoom(true);
+      return;
+    }
+    const r = snap.data();
+    if (r.status === "waiting") {
+      $("pvpStatusChip").textContent = `대기 중: ${code}`;
+      return;
+    }
+    if (r.status === "forfeit") {
+      if (r.forfeitBy !== currentUser?.uid) endFighterBattle(true, "상대 기권");
+      return;
+    }
+    if (r.status === "playing") {
+      $("pvpStatusChip").textContent = `대전 중: ${code}`;
+      $("pvpRoomInfo").textContent = `${r.hostName || "P1"} VS ${r.guestName || "P2"}`;
+      if (!fState.active && !$("fighterResultOverlay").classList.contains("hidden") === false) {
+        resetFighter(true);
+      } else if (!fState.active && pvpProcessedOppSeq === 0) {
+        resetFighter(true);
+      }
+      const opp = pvpRole === "host" ? r.guestState : r.hostState;
+      if (opp) {
+        fState.ex = Number(opp.x) || fState.ex;
+        fState.ey = Number(opp.y) || fState.ey;
+        fState.eFacing = Number(opp.facing) || -1;
+        fState.eGuard = opp.action === "guard";
+        if (opp.action === "attack" || opp.action === "skill") fState.eSwing = 10;
+        if ((opp.hitSeq || 0) > pvpProcessedOppSeq && (opp.hitDmg || 0) > 0) {
+          pvpProcessedOppSeq = opp.hitSeq;
+          const dmg = fState.guard ? Math.max(2, Math.round(opp.hitDmg * 0.35)) : opp.hitDmg;
+          fState.hp = Math.max(0, fState.hp - dmg);
+          fState.hitFlash = 8;
+          fShake = fState.guard ? 2 : 7;
+          spawnSparks(fState.px + 21, fState.py + 25, fState.guard ? "#38bdf8" : "#f87171", 10);
+          spawnDmgText(fState.px + 12, fState.py - 12, fState.guard ? `BLOCK -${dmg}` : `-${dmg}`, fState.guard ? "#38bdf8" : "#f87171");
+          if (fState.hp <= 0) endFighterBattle(false, "KO");
+        }
+        fState.ehp = Math.max(0, Number(opp.hp ?? fState.ehp));
+        if (fState.ehp <= 0 && fState.active) endFighterBattle(true, "KO");
+      }
+    }
+  });
+}
+
+function pushPvpState(hitDmg = 0) {
+  if (fighterMode !== "pvp" || !pvpRoomCode || !fbReady || !currentUser) return;
+  const now = Date.now();
+  if (hitDmg === 0 && now - pvpLastWrite < 130) return;
+  pvpLastWrite = now;
+  const field = pvpRole === "host" ? "hostState" : "guestState";
+  const payload = {
+    x: Math.round(fState.px), y: Math.round(fState.py), facing: fState.facing,
+    hp: Math.round(fState.hp), sp: Math.round(fState.sp), action: fState.action,
+    seq: ++pvpSeq
+  };
+  if (hitDmg > 0) { payload.hitDmg = Math.round(hitDmg); payload.hitSeq = pvpSeq; }
+  updateDoc(doc(db, "pvpRooms", pvpRoomCode), { [field]: payload, updatedAt: serverTimestamp() }).catch(() => {});
+}
+
+async function rematchPvp() {
+  if (!pvpRoomCode || !fbReady) return;
+  await updateDoc(doc(db, "pvpRooms", pvpRoomCode), {
+    status: "playing",
+    hostState: { x: 140, y: 262, facing: 1, hp: 100, sp: 100, action: "idle", seq: 0, hitDmg: 0, hitSeq: 0 },
+    guestState: { x: 680, y: 262, facing: -1, hp: 100, sp: 100, action: "idle", seq: 0, hitDmg: 0, hitSeq: 0 },
+    updatedAt: serverTimestamp()
+  });
+  resetFighter(true);
+}
+
+async function leavePvpRoom(silent = false) {
+  if (unsubPvpRoom) { unsubPvpRoom(); unsubPvpRoom = null; }
+  if (unsubPvpList) { unsubPvpList(); unsubPvpList = null; }
+  if (pvpRoomCode && fbReady && currentUser) {
+    const code = pvpRoomCode;
+    const isHost = pvpRole === "host";
+    pvpRoomCode = ""; pvpRole = "";
+    try {
+      if (isHost) await deleteDoc(doc(db, "pvpRooms", code));
+      else await updateDoc(doc(db, "pvpRooms", code), { status: "forfeit", forfeitBy: currentUser.uid });
+    } catch (_) {}
+  }
+  pvpRoomCode = ""; pvpRole = "";
+  $("pvpLeaveBtn").classList.add("hidden");
+  $("pvpStatusChip").textContent = "대기 중";
+  if (!silent) toast("PvP 방에서 나왔습니다.", "ok");
+}
+$("pvpLeaveBtn").onclick = () => leavePvpRoom(false);
+
+function drawArenaBackground() {
+  const g = fCtx.createLinearGradient(0, 0, 0, 360);
+  g.addColorStop(0, "#090d16"); g.addColorStop(0.65, "#1e1b4b"); g.addColorStop(1, "#312e81");
+  fCtx.fillStyle = g; fCtx.fillRect(0, 0, 860, 360);
+  // Spotlights
+  fCtx.fillStyle = "rgba(99,102,241,0.12)";
+  fCtx.beginPath(); fCtx.moveTo(160, 0); fCtx.lineTo(320, 320); fCtx.lineTo(40, 320); fCtx.fill();
+  fCtx.fillStyle = "rgba(236,72,153,0.10)";
+  fCtx.beginPath(); fCtx.moveTo(700, 0); fCtx.lineTo(820, 320); fCtx.lineTo(540, 320); fCtx.fill();
+  // Crowd silhouette
+  fCtx.fillStyle = "rgba(15,23,42,0.55)";
+  for (let x = 20; x < 860; x += 38) {
+    const h = 34 + ((x * 13) % 18);
+    fCtx.beginPath(); fCtx.arc(x, 318 - h, 10, 0, Math.PI * 2); fCtx.fill();
+    fCtx.fillRect(x - 12, 318 - h + 8, 24, h);
+  }
+  // Arena floor
+  fCtx.fillStyle = "#1e293b"; fCtx.fillRect(0, 318, 860, 42);
+  fCtx.fillStyle = "#6366f1"; fCtx.fillRect(0, 316, 860, 4);
+}
+
+function drawFighterSprite(x, y, facing, color, accent, hp, maxHp, swing, hitFlash, guard) {
+  fCtx.save();
+  fCtx.translate(x + 21, y + 25);
+  fCtx.scale(facing, 1);
+  // Shadow
+  fCtx.fillStyle = "rgba(0,0,0,0.35)";
+  fCtx.beginPath(); fCtx.ellipse(0, 32, 22, 6, 0, 0, Math.PI * 2); fCtx.fill();
+  // Legs
+  fCtx.fillStyle = "#1e293b"; fCtx.fillRect(-11, 10, 8, 20); fCtx.fillRect(3, 10, 8, 20);
+  // Torso
+  fCtx.fillStyle = hitFlash > 0 ? "#fde047" : color;
+  fCtx.fillRect(-14, -14, 28, 28);
+  // Head
+  fCtx.fillStyle = hitFlash > 0 ? "#fff" : accent;
+  fCtx.beginPath(); fCtx.arc(0, -24, 12, 0, Math.PI * 2); fCtx.fill();
+  // Visor
+  fCtx.fillStyle = "#0f172a"; fCtx.fillRect(2, -28, 9, 5);
+  // Weapon swing arc
+  if (swing > 0) {
+    fCtx.strokeStyle = "#fde047"; fCtx.lineWidth = 5;
+    fCtx.beginPath(); fCtx.arc(10, -2, 36, -0.9, 0.9); fCtx.stroke();
+  }
+  // Sword
+  fCtx.fillStyle = "#e2e8f0";
+  fCtx.save();
+  fCtx.rotate(swing > 0 ? 0.65 : -0.35);
+  fCtx.fillRect(10, -6, 30, 5);
+  fCtx.restore();
+  // Guard shield
+  if (guard) {
+    fCtx.strokeStyle = "#38bdf8"; fCtx.lineWidth = 4;
+    fCtx.beginPath(); fCtx.arc(14, -2, 26, -1.1, 1.1); fCtx.stroke();
+  }
+  fCtx.restore();
+  // Overhead HP bar
+  fCtx.fillStyle = "rgba(0,0,0,0.6)"; fCtx.fillRect(x - 4, y - 22, 50, 6);
+  fCtx.fillStyle = color === "#ef4444" ? "#f97316" : "#10b981";
+  fCtx.fillRect(x - 4, y - 22, 50 * Math.max(0, hp / maxHp), 6);
+}
+
 function fighterLoop() {
   if (activeTab !== "fighter") { fighterRafId = null; return; }
-  fCtx.clearRect(0, 0, fCanvas.width, fCanvas.height);
-
-  // Ground
-  fCtx.fillStyle = "#1e293b"; fCtx.fillRect(0, 320, 860, 40);
-  fCtx.fillStyle = "#475569"; fCtx.fillRect(0, 318, 860, 4);
+  fCtx.save();
+  if (fShake > 0) {
+    fCtx.translate((Math.random() - 0.5) * fShake * 2, (Math.random() - 0.5) * fShake * 2);
+    fShake = Math.max(0, fShake - 0.5);
+  }
+  drawArenaBackground();
 
   if (fState.active) {
+    fTimerAcc += 1 / 60;
+    if (fTimerAcc >= 1) {
+      fTimerAcc = 0; fRoundTimer = Math.max(0, fRoundTimer - 1);
+      if (fRoundTimer === 0) endFighterBattle(fState.hp >= fState.ehp, "시간 종료");
+    }
+
     const moveL = fKeys["a"] || fKeys["arrowleft"] || touchState.left;
     const moveR = fKeys["d"] || fKeys["arrowright"] || touchState.right;
     const jump = fKeys["w"] || fKeys["arrowup"] || fKeys[" "] || touchState.jump;
     const atk = fKeys["j"] || touchState.attack;
     const skl = fKeys["k"] || touchState.skill;
+    const grd = fKeys["l"] || touchState.guard;
 
-    fState.vx = (moveL ? -5.2 : 0) + (moveR ? 5.2 : 0);
-    if (jump && fState.py >= 270) fState.vy = -12.5;
-    fState.vy += 0.62;
+    fState.guard = Boolean(grd);
+    fState.action = grd ? "guard" : "idle";
+    fState.sp = Math.min(100, fState.sp + 0.18);
+    fState.vx = grd ? 0 : ((moveL ? -5.8 : 0) + (moveR ? 5.8 : 0));
+    if (moveL) fState.facing = -1;
+    if (moveR) fState.facing = 1;
+    if (jump && fState.py >= 262) fState.vy = -13;
+    fState.vy += 0.65;
     fState.px = Math.max(20, Math.min(800, fState.px + fState.vx));
-    fState.py = Math.min(270, fState.py + fState.vy);
+    fState.py = Math.min(262, fState.py + fState.vy);
     if (fState.cd > 0) fState.cd = Math.max(0, fState.cd - 1 / 60);
+    if (fState.swing > 0) fState.swing--;
+    if (fState.eSwing > 0) fState.eSwing--;
 
-    if ((atk || skl) && fState.cd <= 0) {
-      const isSkill = Boolean(skl);
-      fState.cd = isSkill ? 2.4 : 0.45;
-      const dist = Math.abs((fState.px + 21) - (fState.ex + 27));
-      if (dist < (isSkill ? 220 : 120)) {
-        const dmg = isSkill ? fState.atk * 2 : fState.atk;
-        fState.ehp = Math.max(0, fState.ehp - dmg);
-        fState.dmgDealt += dmg;
-        fState.hitFlash = 8;
-        spawnDmgText(fState.ex + 22, fState.ey - 8, `-${dmg}`, isSkill ? "#fbbf24" : "#38bdf8");
-        fCtx.strokeStyle = isSkill ? "#f59e0b" : "#38bdf8";
-        fCtx.lineWidth = isSkill ? 6 : 3;
-        fCtx.beginPath();
-        fCtx.moveTo(fState.px + 25, fState.py + 25);
-        fCtx.lineTo(fState.ex + 25, fState.ey + 28);
-        fCtx.stroke();
+    let sentHit = 0;
+    if ((atk || (skl && fState.sp >= 35)) && fState.cd <= 0 && !grd) {
+      const isSkill = Boolean(skl && fState.sp >= 35);
+      fState.cd = isSkill ? 1.8 : 0.36;
+      fState.swing = 12;
+      fState.action = isSkill ? "skill" : "attack";
+      if (isSkill) {
+        fState.sp -= 35;
+        fProjectiles.push({ x: fState.px + 21 + fState.facing * 24, y: fState.py + 20, vx: fState.facing * 11, dmg: fState.atk * 2, life: 45 });
+      }
+      const dist = Math.abs((fState.px + 21) - (fState.ex + 21));
+      if (!isSkill && dist < 118) {
+        const dmg = fState.atk;
+        fCombo++;
+        if (fighterMode === "pvp") {
+          sentHit = dmg;
+        } else {
+          fState.ehp = Math.max(0, fState.ehp - dmg);
+          fState.ex = Math.max(20, Math.min(800, fState.ex + fState.facing * 14));
+        }
+        fState.dmgDealt += dmg; fState.eHitFlash = 8; fShake = 5;
+        spawnSparks(fState.ex + 21, fState.ey + 20, "#fde047", 12);
+        spawnDmgText(fState.ex + 12, fState.ey - 10, `-${dmg}`, "#38bdf8");
       }
     }
 
-    // Enemy chase & attack
-    const dx = fState.ex - fState.px;
-    if (Math.abs(dx) > 65) fState.ex += dx > 0 ? -2.1 : 2.1;
-    if (--fState.eCooldown <= 0) {
-      fState.eCooldown = 66;
-      if (Math.abs(fState.px - fState.ex) < 110) {
-        const taken = Math.max(2, fState.eAtk - fState.def);
-        fState.hp = Math.max(0, fState.hp - taken);
-        spawnDmgText(fState.px + 10, fState.py - 8, `-${taken}`, "#f87171");
+    // Special projectiles
+    fProjectiles = fProjectiles.filter(pr => pr.life > 0);
+    fProjectiles.forEach(pr => {
+      pr.x += pr.vx; pr.life--;
+      fCtx.fillStyle = "#f59e0b";
+      fCtx.beginPath(); fCtx.arc(pr.x, pr.y, 12, 0, Math.PI * 2); fCtx.fill();
+      fCtx.fillStyle = "#fef08a";
+      fCtx.beginPath(); fCtx.arc(pr.x, pr.y, 6, 0, Math.PI * 2); fCtx.fill();
+      if (Math.abs(pr.x - (fState.ex + 21)) < 36 && Math.abs(pr.y - (fState.ey + 20)) < 48) {
+        pr.life = 0; fCombo++;
+        if (fighterMode === "pvp") sentHit = pr.dmg;
+        else fState.ehp = Math.max(0, fState.ehp - pr.dmg);
+        fState.dmgDealt += pr.dmg; fState.eHitFlash = 10; fShake = 8;
+        spawnSparks(pr.x, pr.y, "#f59e0b", 16);
+        spawnDmgText(pr.x, pr.y - 16, `SKILL -${pr.dmg}`, "#fbbf24");
       }
-    }
+    });
 
-    if (fState.ehp <= 0) endFighterBattle(true);
-    else if (fState.hp <= 0) endFighterBattle(false);
+    if (fighterMode === "solo") {
+      const dx = fState.ex - fState.px;
+      fState.eFacing = dx > 0 ? -1 : 1;
+      if (Math.abs(dx) > 68) fState.ex += dx > 0 ? -2.3 : 2.3;
+      if (--fState.eCooldown <= 0) {
+        fState.eCooldown = 62; fState.eSwing = 12;
+        if (Math.abs(fState.px - fState.ex) < 115) {
+          let taken = Math.max(2, fState.eAtk - fState.def);
+          if (fState.guard) taken = Math.max(1, Math.round(taken * 0.3));
+          else fCombo = 0;
+          fState.hp = Math.max(0, fState.hp - taken);
+          fState.hitFlash = 8; fShake = fState.guard ? 2 : 6;
+          spawnSparks(fState.px + 21, fState.py + 22, fState.guard ? "#38bdf8" : "#ef4444", 10);
+          spawnDmgText(fState.px + 8, fState.py - 10, fState.guard ? `GUARD -${taken}` : `-${taken}`, fState.guard ? "#38bdf8" : "#f87171");
+        }
+      }
+      if (fState.ehp <= 0) endFighterBattle(true, "몬스터 처치");
+      else if (fState.hp <= 0) endFighterBattle(false, "KO");
+    } else {
+      pushPvpState(sentHit);
+    }
   }
 
-  // Player
-  fCtx.fillStyle = "#3b82f6"; fCtx.fillRect(fState.px, fState.py, 42, 50);
-  fCtx.fillStyle = "#bfdbfe"; fCtx.fillRect(fState.px + 8, fState.py + 10, 26, 12);
-  // Enemy
-  fCtx.fillStyle = fState.hitFlash > 0 ? "#fde047" : "#ef4444";
+  drawFighterSprite(fState.px, fState.py, fState.facing, "#3b82f6", "#bfdbfe", fState.hp, fState.maxHp, fState.swing, fState.hitFlash, fState.guard);
+  drawFighterSprite(fState.ex, fState.ey, fState.eFacing, "#ef4444", "#fecaca", fState.ehp, fState.emax, fState.eSwing, fState.eHitFlash, fState.eGuard);
   if (fState.hitFlash > 0) fState.hitFlash--;
-  fCtx.fillRect(fState.ex, fState.ey, 54, 60);
-  // HP bars above heads
-  fCtx.fillStyle = "#10b981"; fCtx.fillRect(fState.px, fState.py - 10, 42 * (fState.hp / fState.maxHp), 5);
-  fCtx.fillStyle = "#f97316"; fCtx.fillRect(fState.ex, fState.ey - 10, 54 * (fState.ehp / fState.emax), 5);
+  if (fState.eHitFlash > 0) fState.eHitFlash--;
 
+  // Sparks
+  fSparks = fSparks.filter(s => s.life > 0);
+  fSparks.forEach(s => {
+    fCtx.fillStyle = s.color;
+    fCtx.fillRect(s.x, s.y, 4, 4);
+    s.x += s.vx; s.y += s.vy; s.vy += 0.2; s.life--;
+  });
   // Floating texts
   fCtx.font = "bold 18px sans-serif";
   floatingTexts = floatingTexts.filter(t => t.life > 0);
   floatingTexts.forEach(t => {
-    fCtx.fillStyle = t.color;
-    fCtx.fillText(t.text, t.x, t.y);
-    t.y -= 0.8;
-    t.life--;
+    fCtx.fillStyle = t.color; fCtx.fillText(t.text, t.x, t.y);
+    t.y -= 0.9; t.life--;
   });
+  fCtx.restore();
 
   $("fHp").textContent = `${fState.hp}/${fState.maxHp}`;
+  $("fSp").textContent = String(Math.round(fState.sp));
   $("eHp").textContent = `${fState.ehp}/${fState.emax}`;
   $("fCd").textContent = `${fState.cd.toFixed(1)}s`;
+  $("fRoundTimer").textContent = String(fRoundTimer);
+  $("fCombo").textContent = String(fCombo);
   $("fDmgTotal").textContent = String(fState.dmgDealt);
-
   fighterRafId = requestAnimationFrame(fighterLoop);
 }
-function startFighterLoop() {
-  if (!fighterRafId) fighterRafId = requestAnimationFrame(fighterLoop);
-}
-function stopFighterLoop() {
-  if (fighterRafId) { cancelAnimationFrame(fighterRafId); fighterRafId = null; }
-}
+function startFighterLoop() { if (!fighterRafId) fighterRafId = requestAnimationFrame(fighterLoop); }
+function stopFighterLoop() { if (fighterRafId) { cancelAnimationFrame(fighterRafId); fighterRafId = null; } }
 
-// ───────────────────────── TAB 4: RPG ─────────────────────────
+// ───────────────────────── TAB 4: REAL-TIME 2D ONLINE RPG (아인크라드 급식던전) ─────────────────────────
+const RPG_WORLD_W = 1280, RPG_WORLD_H = 720;
 const STAGES = [
-  { name: "급식실 입구", boss: "김치 슬라임" },
-  { name: "조리실 미로", boss: "국자 골렘" },
-  { name: "냉동창고", boss: "아이스크림 드레이크" },
-  { name: "옥상 정원", boss: "비둘기 대장" },
-  { name: "오메가 보스홀", boss: "마왕 영양사 X" }
+  { id: "zone_0", name: "급식실 입구", boss: "김치 슬라임", bg: "#1e293b", tile: "#293548", accent: "#10b981", mColor: "#22c55e" },
+  { id: "zone_1", name: "조리실 미로", boss: "국자 골렘", bg: "#312e81", tile: "#3b378f", accent: "#f59e0b", mColor: "#fb923c" },
+  { id: "zone_2", name: "냉동창고", boss: "아이스 드레이크", bg: "#0c4a6e", tile: "#0e5a84", accent: "#38bdf8", mColor: "#67e8f9" },
+  { id: "zone_3", name: "옥상 정원", boss: "비둘기 대장", bg: "#14532d", tile: "#1a6638", accent: "#a3e635", mColor: "#fde047" },
+  { id: "zone_4", name: "오메가 보스홀", boss: "마왕 영양사 X", bg: "#450a0a", tile: "#5c1111", accent: "#ec4899", mColor: "#f43f5e" }
 ];
+const RPG_NPCS = [
+  { id: "quest", name: "퀘스트 셰프", emoji: "👨‍🍳", x: 200, y: 200, color: "#10b981" },
+  { id: "smith", name: "대장장이", emoji: "⚒️", x: 350, y: 170, color: "#f59e0b" },
+  { id: "healer", name: "회복 셰프", emoji: "🍲", x: 220, y: 340, color: "#38bdf8" }
+];
+
+const rpgCanvas = $("rpgCanvas");
+const rpgCtx = rpgCanvas.getContext("2d");
+const rKeys = {};
+const rTouch = { up: false, down: false, left: false, right: false, attack: false, skill: false, interact: false };
+let rpgRafId = null;
+let rpgPlayer = { x: 270, y: 260, facing: 1, swing: 0, cd: 0, emote: "", emoteUntil: 0, petX: 230, petY: 270 };
+let rpgMonsters = [];
+let rpgParticles = [];
+let rpgTexts = [];
+let rpgOrbs = [];
+let otherPlayers = {};
+let unsubRpgPresence = null;
+let rpgLastSync = 0;
+
+window.addEventListener("keydown", e => {
+  if (activeTab !== "rpg") return;
+  const k = e.key.toLowerCase();
+  if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
+  rKeys[k] = true;
+  if (k === "e") tryInteractNpc();
+});
+window.addEventListener("keyup", e => { rKeys[e.key.toLowerCase()] = false; });
+
+document.querySelectorAll("#rpgTouchPad [data-rkey]").forEach(btn => {
+  const k = btn.dataset.rkey;
+  const down = e => { e.preventDefault(); if (k === "interact") tryInteractNpc(); else rTouch[k] = true; };
+  const up = e => { e.preventDefault(); rTouch[k] = false; };
+  btn.addEventListener("pointerdown", down);
+  btn.addEventListener("pointerup", up);
+  btn.addEventListener("pointercancel", up);
+  btn.addEventListener("pointerleave", up);
+});
+
+document.querySelectorAll("[data-emote]").forEach(btn => {
+  btn.onclick = () => {
+    rpgPlayer.emote = btn.dataset.emote;
+    rpgPlayer.emoteUntil = Date.now() + 2600;
+    syncRpgPresence(true);
+  };
+});
+
 function getRpgStats() {
-  const atk = 15 + (game.rpg.lv || 1) * 3 + (game.rpg.weaponLv || 0) * 5;
-  const def = 5 + (game.rpg.lv || 1) * 2 + (game.rpg.armorLv || 0) * 3;
-  const maxHp = 90 + (game.rpg.lv || 1) * 10;
+  const lv = game.rpg.lv || 1;
+  const atk = 15 + lv * 3 + (game.rpg.weaponLv || 0) * 5;
+  const def = 5 + lv * 2 + (game.rpg.armorLv || 0) * 3;
+  const maxHp = 90 + lv * 10;
   return { atk, def, maxHp };
 }
+
+function spawnZoneMonsters(stageIdx) {
+  const st = STAGES[stageIdx] || STAGES[0];
+  const baseHp = 55 + stageIdx * 45;
+  rpgMonsters = [];
+  for (let i = 0; i < 4; i++) {
+    rpgMonsters.push({
+      id: `m_${i}`, name: `${st.name} 슬라임`, isBoss: false,
+      x: 560 + (i % 2) * 260 + Math.random() * 80, y: 170 + Math.floor(i / 2) * 250 + Math.random() * 60,
+      hp: baseHp, maxHp: baseHp, atk: 6 + stageIdx * 3, cd: 0, hitFlash: 0, deadUntil: 0
+    });
+  }
+  const bHp = baseHp * 3.2;
+  rpgMonsters.push({
+    id: "boss", name: st.boss, isBoss: true,
+    x: 1020, y: 360, hp: Math.round(bHp), maxHp: Math.round(bHp), atk: 12 + stageIdx * 5, cd: 0, hitFlash: 0, deadUntil: 0
+  });
+}
+spawnZoneMonsters(0);
+
+function logRpg(msg) {
+  const el = $("rpgLog");
+  if (!el) return;
+  el.textContent = (msg + "\n" + el.textContent).slice(0, 500);
+}
+
+function openRpgDialog(npc) {
+  const box = $("rpgDialogBox");
+  $("rpgDialogTitle").textContent = `${npc.emoji} ${npc.name}`;
+  const acts = $("rpgDialogActions");
+  acts.innerHTML = "";
+  if (npc.id === "quest") {
+    const st = STAGES[game.rpg.stage || 0];
+    $("rpgDialogText").textContent = `현재 구역: ${st.name}\n보스 [${st.boss}]를 처치하고 클리어 횟수를 쌓아 보세요!\n(누적 클리어: ${game.rpg.clears || 0}회)`;
+    const b = document.createElement("button"); b.className = "primary sm"; b.textContent = "알겠어요!";
+    b.onclick = () => box.classList.add("hidden"); acts.appendChild(b);
+  } else if (npc.id === "smith") {
+    const cost = 25 + (game.rpg.weaponLv || 0) * 15;
+    const rate = Math.max(35, 85 - (game.rpg.weaponLv || 0) * 7);
+    $("rpgDialogText").textContent = `현재 무기: 급식검 +${game.rpg.weaponLv || 0} / 방어구: +${game.rpg.armorLv || 0}\n강화 비용: ${cost}🪙 (성공 확률 ${rate}% · 실패해도 파괴 없음)`;
+    const b1 = document.createElement("button"); b1.className = "warn sm"; b1.textContent = "무기 강화";
+    b1.onclick = () => { $("rpgEnhanceBtn").click(); box.classList.add("hidden"); };
+    acts.appendChild(b1);
+  } else {
+    const { maxHp } = getRpgStats();
+    $("rpgDialogText").textContent = `따뜻한 국밥 한 그릇으로 HP를 ${maxHp}/${maxHp}까지 회복할 수 있어요!`;
+    const b = document.createElement("button"); b.className = "accent sm"; b.textContent = "HP 전체 회복";
+    b.onclick = () => { $("npcHealerBtn").click(); box.classList.add("hidden"); };
+    acts.appendChild(b);
+  }
+  box.classList.remove("hidden");
+}
+$("rpgDialogCloseBtn").onclick = () => $("rpgDialogBox").classList.add("hidden");
+
+function tryInteractNpc() {
+  let near = null, minD = 90;
+  RPG_NPCS.forEach(n => {
+    const d = Math.hypot(rpgPlayer.x - n.x, rpgPlayer.y - n.y);
+    if (d < minD) { minD = d; near = n; }
+  });
+  if (near) openRpgDialog(near);
+  else logRpg("근처에 NPC가 없습니다. (맵 좌측 상단 NPC에게 다가가세요)");
+}
+
+function subscribeRpgPresence() {
+  unsubscribeRpgPresence();
+  if (!fbReady || !currentUser || isGuest) {
+    $("rpgSyncBadge").textContent = "오프라인 연습 모드";
+    $("rpgOnlineCount").textContent = "접속자 1명";
+    return;
+  }
+  const st = STAGES[game.rpg.stage || 0];
+  $("rpgSyncBadge").textContent = "온라인 동기화";
+  unsubRpgPresence = onSnapshot(collection(db, "rpgPresence", st.id, "players"), snap => {
+    const next = {};
+    const now = Date.now();
+    snap.docs.forEach(d => {
+      if (d.id === currentUser.uid) return;
+      const p = d.data();
+      if (now - (p.clientTs || 0) < 45000) next[d.id] = p;
+    });
+    otherPlayers = next;
+    $("rpgOnlineCount").textContent = `접속자 ${Object.keys(otherPlayers).length + 1}명`;
+  }, () => { $("rpgSyncBadge").textContent = "동기화 대기 (규칙 확인)"; });
+  syncRpgPresence(true);
+}
+
+function unsubscribeRpgPresence() {
+  if (unsubRpgPresence) { unsubRpgPresence(); unsubRpgPresence = null; }
+  otherPlayers = {};
+}
+
+function syncRpgPresence(force = false) {
+  if (!fbReady || !currentUser || isGuest || activeTab !== "rpg") return;
+  const now = Date.now();
+  if (!force && now - rpgLastSync < 220) return;
+  rpgLastSync = now;
+  const st = STAGES[game.rpg.stage || 0];
+  setDoc(doc(db, "rpgPresence", st.id, "players", currentUser.uid), {
+    uid: currentUser.uid, name: game.rpg.name || profile.name || "급식전사", lv: game.rpg.lv || 1,
+    x: Math.round(rpgPlayer.x), y: Math.round(rpgPlayer.y), facing: rpgPlayer.facing,
+    weaponLv: game.rpg.weaponLv || 0, emote: now < rpgPlayer.emoteUntil ? rpgPlayer.emote : "",
+    clientTs: now, updatedAt: serverTimestamp()
+  }, { merge: true }).catch(() => {});
+}
+
 function renderRpg() {
   const grid = $("rpgMapGrid");
   grid.innerHTML = STAGES.map((st, i) =>
     `<div class="map-tile ${game.rpg.stage === i ? "active" : ""}" data-rstage="${i}">${i + 1}. ${escapeHtml(st.name)}<div class="tiny">${escapeHtml(st.boss)}</div></div>`
   ).join("");
   grid.querySelectorAll("[data-rstage]").forEach(el => {
-    el.onclick = () => { game.rpg.stage = Number(el.dataset.rstage); renderRpg(); saveNonEconomyGamePatch({ rpg: game.rpg }); };
+    el.onclick = () => {
+      game.rpg.stage = Number(el.dataset.rstage);
+      rpgPlayer.x = 270; rpgPlayer.y = 260;
+      spawnZoneMonsters(game.rpg.stage);
+      renderRpg();
+      saveNonEconomyGamePatch({ rpg: game.rpg });
+      if (activeTab === "rpg") subscribeRpgPresence();
+    };
   });
-
   const { atk, def, maxHp } = getRpgStats();
   if (!game.rpg.hp) game.rpg.hp = maxHp;
   $("rpgSummary").textContent = `${game.rpg.name} · Lv.${game.rpg.lv} · ATK ${atk} · DEF ${def}`;
   $("rpgHpChip").textContent = `HP ${Math.min(game.rpg.hp, maxHp)}/${maxHp}`;
   $("rpgNameInput").value = game.rpg.name || "";
-  $("rpgEquipView").innerHTML = `
-    <div><b>무기:</b> 급식검 +${game.rpg.weaponLv || 0} (ATK +${(game.rpg.weaponLv || 0) * 5})</div>
-    <div><b>방어구:</b> 셰프갑옷 +${game.rpg.armorLv || 0} (DEF +${(game.rpg.armorLv || 0) * 3})</div>
-    <div><b>누적 클리어:</b> ${game.rpg.clears || 0}회 · <b>강화석:</b> ${game.enhanceStones ?? 0}개</div>`;
+  $("rpgEquipView").innerHTML = `<div><b>무기:</b> 급식검 +${game.rpg.weaponLv || 0}</div><div><b>방어구:</b> 셰프갑옷 +${game.rpg.armorLv || 0}</div><div><b>클리어:</b> ${game.rpg.clears || 0}회 · <b>강화석:</b> ${game.enhanceStones ?? 0}</div>`;
   const wCost = 25 + (game.rpg.weaponLv || 0) * 15;
   const wRate = Math.max(35, 85 - (game.rpg.weaponLv || 0) * 7);
-  $("rpgEnhanceInfo").textContent = `무기 강화 비용: ${wCost}🪙 (또는 강화석) · 성공 확률: ${wRate}%`;
-
+  $("rpgEnhanceInfo").textContent = `무기 강화: ${wCost}🪙 · 확률 ${wRate}%`;
   const inv = game.inventory || [];
-  $("rpgInventoryView").innerHTML = inv.length
-    ? inv.map(id => `<div style="padding:5px 0;border-bottom:1px solid var(--line)">• ${escapeHtml(id)}</div>`).join("")
-    : "인벤토리가 비어 있습니다. 경제 상점에서 아이템을 구매해 보세요.";
+  $("rpgInventoryView").innerHTML = inv.length ? inv.map(id => `<div>• ${escapeHtml(id)}</div>`).join("") : "비어 있음";
 }
+
+function rpgLoop() {
+  if (activeTab !== "rpg") { rpgRafId = null; return; }
+  const st = STAGES[game.rpg.stage || 0];
+  const { atk, def, maxHp } = getRpgStats();
+  if (!game.rpg.hp || game.rpg.hp > maxHp) game.rpg.hp = Math.min(game.rpg.hp || maxHp, maxHp);
+
+  // Move player
+  let dx = (rKeys["a"] || rKeys["arrowleft"] || rTouch.left ? -1 : 0) + (rKeys["d"] || rKeys["arrowright"] || rTouch.right ? 1 : 0);
+  let dy = (rKeys["w"] || rKeys["arrowup"] || rTouch.up ? -1 : 0) + (rKeys["s"] || rKeys["arrowdown"] || rTouch.down ? 1 : 0);
+  if (dx || dy) {
+    const len = Math.hypot(dx, dy);
+    rpgPlayer.x = Math.max(40, Math.min(RPG_WORLD_W - 40, rpgPlayer.x + (dx / len) * 3.8));
+    rpgPlayer.y = Math.max(60, Math.min(RPG_WORLD_H - 40, rpgPlayer.y + (dy / len) * 3.8));
+    if (dx !== 0) rpgPlayer.facing = dx > 0 ? 1 : -1;
+    syncRpgPresence(false);
+  }
+  // Smooth active pet follow
+  rpgPlayer.petX += ((rpgPlayer.x - rpgPlayer.facing * 36) - rpgPlayer.petX) * 0.08;
+  rpgPlayer.petY += ((rpgPlayer.y + 12) - rpgPlayer.petY) * 0.08;
+
+  if (rpgPlayer.cd > 0) rpgPlayer.cd = Math.max(0, rpgPlayer.cd - 1 / 60);
+  if (rpgPlayer.swing > 0) rpgPlayer.swing--;
+
+  const doAtk = rKeys["j"] || rKeys[" "] || rTouch.attack;
+  const doSkl = rKeys["k"] || rTouch.skill;
+  if ((doAtk || doSkl) && rpgPlayer.cd <= 0) {
+    const isSkl = Boolean(doSkl);
+    rpgPlayer.cd = isSkl ? 1.5 : 0.35;
+    rpgPlayer.swing = 12;
+    const range = isSkl ? 135 : 85;
+    const dmg = isSkl ? Math.round(atk * 1.9) : atk;
+    rpgMonsters.forEach(m => {
+      if (m.deadUntil > Date.now()) return;
+      if (Math.hypot(m.x - rpgPlayer.x, m.y - rpgPlayer.y) < range) {
+        m.hp -= dmg; m.hitFlash = 8;
+        const ang = Math.atan2(m.y - rpgPlayer.y, m.x - rpgPlayer.x);
+        m.x += Math.cos(ang) * 14; m.y += Math.sin(ang) * 14;
+        rpgTexts.push({ x: m.x, y: m.y - 24, text: `-${dmg}`, color: isSkl ? "#fde047" : "#38bdf8", life: 36 });
+        for (let i = 0; i < 6; i++) rpgParticles.push({ x: m.x, y: m.y, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, color: st.accent, life: 18 });
+        if (m.hp <= 0) {
+          m.deadUntil = Date.now() + (m.isBoss ? 12000 : 7000);
+          rpgOrbs.push({ x: m.x, y: m.y, exp: m.isBoss ? 50 : 18, life: 600 });
+          if (m.isBoss) {
+            game.rpg.clears = (game.rpg.clears || 0) + 1;
+            logRpg(`👑 [${st.name}] 보스 ${m.name} 처치!`);
+          }
+          game.rpg.exp = (game.rpg.exp || 0) + (m.isBoss ? 45 : 15);
+          if (game.rpg.exp >= (game.rpg.lv || 1) * 100) {
+            game.rpg.exp = 0; game.rpg.lv = (game.rpg.lv || 1) + 1;
+            rpgTexts.push({ x: rpgPlayer.x, y: rpgPlayer.y - 40, text: `LEVEL UP! Lv.${game.rpg.lv}`, color: "#fde047", life: 60 });
+            logRpg(`✨ 레벨업! Lv.${game.rpg.lv} 달성!`);
+          }
+          saveNonEconomyGamePatch({ rpg: game.rpg });
+          renderRpg();
+        }
+      }
+    });
+  }
+
+  // Camera
+  const camX = Math.max(0, Math.min(RPG_WORLD_W - 860, rpgPlayer.x - 430));
+  const camY = Math.max(0, Math.min(RPG_WORLD_H - 460, rpgPlayer.y - 230));
+
+  // Draw world
+  rpgCtx.fillStyle = st.bg; rpgCtx.fillRect(0, 0, 860, 460);
+  rpgCtx.save(); rpgCtx.translate(-camX, -camY);
+
+  // Tile grid
+  for (let tx = 0; tx < RPG_WORLD_W; tx += 64) {
+    for (let ty = 0; ty < RPG_WORLD_H; ty += 64) {
+      if ((tx / 64 + ty / 64) % 2 === 0) {
+        rpgCtx.fillStyle = st.tile; rpgCtx.fillRect(tx, ty, 64, 64);
+      }
+    }
+  }
+  rpgCtx.strokeStyle = st.accent; rpgCtx.lineWidth = 4; rpgCtx.strokeRect(16, 16, RPG_WORLD_W - 32, RPG_WORLD_H - 32);
+
+  // NPCs
+  rpgCtx.textAlign = "center";
+  RPG_NPCS.forEach(n => {
+    rpgCtx.fillStyle = "rgba(0,0,0,0.3)"; rpgCtx.beginPath(); rpgCtx.ellipse(n.x, n.y + 18, 18, 6, 0, 0, Math.PI * 2); rpgCtx.fill();
+    rpgCtx.fillStyle = n.color; rpgCtx.beginPath(); rpgCtx.arc(n.x, n.y, 18, 0, Math.PI * 2); rpgCtx.fill();
+    rpgCtx.font = "20px sans-serif"; rpgCtx.fillText(n.emoji, n.x, n.y + 7);
+    rpgCtx.font = "bold 11px sans-serif"; rpgCtx.fillStyle = "#f8fafc"; rpgCtx.fillText(n.name, n.x, n.y - 24);
+  });
+
+  // Loot Orbs
+  rpgOrbs = rpgOrbs.filter(o => {
+    o.life--;
+    if (Math.hypot(o.x - rpgPlayer.x, o.y - rpgPlayer.y) < 30) { return false; }
+    rpgCtx.fillStyle = "#38bdf8"; rpgCtx.beginPath(); rpgCtx.arc(o.x, o.y, 6, 0, Math.PI * 2); rpgCtx.fill();
+    return o.life > 0;
+  });
+
+  // Monsters
+  const now = Date.now();
+  rpgMonsters.forEach(m => {
+    if (m.deadUntil > 0) {
+      if (now >= m.deadUntil) { m.hp = m.maxHp; m.deadUntil = 0; } else return;
+    }
+    const dist = Math.hypot(rpgPlayer.x - m.x, rpgPlayer.y - m.y);
+    if (dist < 260 && dist > 38) {
+      m.x += ((rpgPlayer.x - m.x) / dist) * (m.isBoss ? 1.3 : 1.5);
+      m.y += ((rpgPlayer.y - m.y) / dist) * (m.isBoss ? 1.3 : 1.5);
+    } else if (dist <= 42 && now > m.cd) {
+      m.cd = now + 1100;
+      const taken = Math.max(1, m.atk - Math.floor(def * 0.4));
+      game.rpg.hp = Math.max(0, (game.rpg.hp || maxHp) - taken);
+      rpgTexts.push({ x: rpgPlayer.x, y: rpgPlayer.y - 26, text: `-${taken}`, color: "#f87171", life: 32 });
+      if (game.rpg.hp <= 0) {
+        game.rpg.hp = maxHp; rpgPlayer.x = 270; rpgPlayer.y = 260;
+        logRpg("쓰러졌습니다! 회복 셰프가 마을 입구로 데려왔습니다.");
+      }
+    }
+    const rad = m.isBoss ? 30 : 18;
+    rpgCtx.fillStyle = m.hitFlash > 0 ? "#fde047" : (m.isBoss ? "#f43f5e" : st.mColor);
+    if (m.hitFlash > 0) m.hitFlash--;
+    rpgCtx.beginPath(); rpgCtx.arc(m.x, m.y, rad, 0, Math.PI * 2); rpgCtx.fill();
+    rpgCtx.fillStyle = "#0f172a"; rpgCtx.fillRect(m.x - rad, m.y - rad - 10, rad * 2, 5);
+    rpgCtx.fillStyle = "#ef4444"; rpgCtx.fillRect(m.x - rad, m.y - rad - 10, rad * 2 * Math.max(0, m.hp / m.maxHp), 5);
+    rpgCtx.font = m.isBoss ? "bold 12px sans-serif" : "10px sans-serif";
+    rpgCtx.fillStyle = "#fff"; rpgCtx.fillText(m.name, m.x, m.y - rad - 14);
+  });
+
+  // Other online players
+  Object.values(otherPlayers).forEach(op => {
+    rpgCtx.fillStyle = "#a855f7"; rpgCtx.beginPath(); rpgCtx.arc(op.x, op.y, 16, 0, Math.PI * 2); rpgCtx.fill();
+    rpgCtx.font = "bold 11px sans-serif"; rpgCtx.fillStyle = "#e9d5ff";
+    rpgCtx.fillText(`Lv.${op.lv || 1} ${op.name || "전사"}`, op.x, op.y - 22);
+    if (op.emote) { rpgCtx.font = "18px sans-serif"; rpgCtx.fillText(op.emote, op.x, op.y - 38); }
+  });
+
+  // Active Pet following player
+  const petInfo = getPetAvatarByExp(game.petExp || 0);
+  rpgCtx.font = "20px sans-serif"; rpgCtx.fillText(petInfo.e, rpgPlayer.petX, rpgPlayer.petY + 6);
+
+  // Local Player
+  rpgCtx.fillStyle = "rgba(0,0,0,0.35)"; rpgCtx.beginPath(); rpgCtx.ellipse(rpgPlayer.x, rpgPlayer.y + 18, 18, 6, 0, 0, Math.PI * 2); rpgCtx.fill();
+  rpgCtx.fillStyle = "#3b82f6"; rpgCtx.beginPath(); rpgCtx.arc(rpgPlayer.x, rpgPlayer.y, 17, 0, Math.PI * 2); rpgCtx.fill();
+  rpgCtx.strokeStyle = (game.rpg.weaponLv || 0) >= 3 ? "#fde047" : "#93c5fd"; rpgCtx.lineWidth = 3; rpgCtx.stroke();
+  if (rpgPlayer.swing > 0) {
+    rpgCtx.strokeStyle = "#fde047"; rpgCtx.lineWidth = 5;
+    rpgCtx.beginPath(); rpgCtx.arc(rpgPlayer.x, rpgPlayer.y, 50, rpgPlayer.facing > 0 ? -1 : 2.1, rpgPlayer.facing > 0 ? 1 : 4.2); rpgCtx.stroke();
+  }
+  rpgCtx.font = "bold 11px sans-serif"; rpgCtx.fillStyle = "#fff";
+  rpgCtx.fillText(`Lv.${game.rpg.lv || 1} ${game.rpg.name || "급식전사"}`, rpgPlayer.x, rpgPlayer.y - 24);
+  if (rpgPlayer.emote && now < rpgPlayer.emoteUntil) {
+    rpgCtx.font = "20px sans-serif"; rpgCtx.fillText(rpgPlayer.emote, rpgPlayer.x, rpgPlayer.y - 42);
+  }
+
+  // Particles & Floating Texts
+  rpgParticles = rpgParticles.filter(pt => pt.life > 0);
+  rpgParticles.forEach(pt => { rpgCtx.fillStyle = pt.color; rpgCtx.fillRect(pt.x, pt.y, 4, 4); pt.x += pt.vx; pt.y += pt.vy; pt.life--; });
+  rpgTexts = rpgTexts.filter(t => t.life > 0);
+  rpgCtx.font = "bold 14px sans-serif";
+  rpgTexts.forEach(t => { rpgCtx.fillStyle = t.color; rpgCtx.fillText(t.text, t.x, t.y); t.y -= 0.7; t.life--; });
+  rpgCtx.restore();
+
+  $("rpgHudPlayer").textContent = `Lv.${game.rpg.lv || 1} ${game.rpg.name} · HP ${Math.round(game.rpg.hp)}/${maxHp} · EXP ${game.rpg.exp || 0}/${(game.rpg.lv || 1) * 100}`;
+  $("rpgHudZone").textContent = st.name;
+  rpgRafId = requestAnimationFrame(rpgLoop);
+}
+function startRpgLoop() { if (!rpgRafId) rpgRafId = requestAnimationFrame(rpgLoop); }
+function stopRpgLoop() { if (rpgRafId) { cancelAnimationFrame(rpgRafId); rpgRafId = null; } }
 
 $("saveRpgNameBtn").onclick = withButtonLock($("saveRpgNameBtn"), async () => {
   game.rpg.name = $("rpgNameInput").value.trim() || "급식전사";
   await saveNonEconomyGamePatch({ rpg: game.rpg });
-  renderRpg();
+  renderRpg(); syncRpgPresence(true);
   toast("캐릭터 이름이 저장되었습니다.", "ok");
 });
-$("npcQuestBtn").onclick = () => { $("rpgNpcBox").textContent = "👨‍🍳 퀘스트 셰프: 선택 구역을 탐험해 보스를 처치하면 EXP와 코인을 얻을 수 있어요!"; };
-$("npcBlacksmithBtn").onclick = () => { $("rpgNpcBox").textContent = "⚒️ 대장장이: 강화 단계가 높을수록 비용이 늘고 확률이 줄어듭니다. 실패해도 장비는 파괴되지 않아요."; };
+$("npcQuestBtn").onclick = () => openRpgDialog(RPG_NPCS[0]);
+$("npcBlacksmithBtn").onclick = () => openRpgDialog(RPG_NPCS[1]);
 $("npcHealerBtn").onclick = async () => {
   const { maxHp } = getRpgStats();
   game.rpg.hp = maxHp;
   await saveNonEconomyGamePatch({ rpg: game.rpg });
-  $("rpgNpcBox").textContent = `🍲 회복 셰프: 따뜻한 국밥을 드렸어요! HP가 ${maxHp}/${maxHp}로 회복되었습니다.`;
+  $("rpgNpcBox").textContent = `🍲 회복 완료! HP ${maxHp}/${maxHp}`;
   renderRpg();
 };
-$("rpgExploreBtn").onclick = withButtonLock($("rpgExploreBtn"), async () => {
-  const st = STAGES[game.rpg.stage || 0];
-  if (currentUser && !isGuest) {
-    try {
-      const actionId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const res = (await httpsCallable(functions, "grantGameReward")({ actionId, source: "rpg", stage: game.rpg.stage || 0 })).data;
-      game.coins = res.coins;
-      game.xp = res.xp;
-      game.rpg.clears = (game.rpg.clears || 0) + 1;
-      $("rpgLog").textContent = `[${st.name}] ${st.boss} 처치! +${res.coinGain}🪙 +${res.xpGain}XP (서버 검증 완료)`;
-      updateHeader();
-    } catch (err) {
-      $("rpgLog").textContent = `[${st.name}] 탐험 완료 — ⚠️ ${explainCallableError(err, "grantGameReward")}`;
-    }
-  } else {
-    $("rpgLog").textContent = `[${st.name}] ${st.boss}와 조우! (비회원 모드는 보상 미저장)`;
-  }
-  renderRpg();
-});
-$("rpgEnhanceBtn").onclick = () => toast("강화/상점 차감은 Blaze 배포 후 서버 함수 연동으로 안전하게 활성화됩니다.", "warn");
-$("rpgArmorEnhanceBtn").onclick = () => toast("방어구 강화는 Blaze 배포 후 서버 함수 연동으로 안전하게 활성화됩니다.", "warn");
+$("rpgEnhanceBtn").onclick = () => toast("강화/상점 차감은 Blaze 배포 후 서버 함수 연동으로 활성화됩니다.", "warn");
+$("rpgArmorEnhanceBtn").onclick = () => toast("방어구 강화는 Blaze 배포 후 서버 함수 연동으로 활성화됩니다.", "warn");
 
 // ───────────────────────── TAB 5: PET & DEX ─────────────────────────
 const PET_DEX = [
@@ -2203,41 +3255,144 @@ function switchAdminSubtab(view) {
 }
 document.querySelectorAll("#adminSubtabs button").forEach(b => b.addEventListener("click", () => switchAdminSubtab(b.dataset.aview)));
 
+async function lookupUserViaFirestore(rawQuery) {
+  const input = rawQuery.trim();
+  let matchedDocs = [];
+  if (input.includes("@")) {
+    const snap = await getDocs(query(collection(db, "users"), where("email", "==", input), limit(5)));
+    matchedDocs = snap.docs;
+    if (!matchedDocs.length && input !== input.toLowerCase()) {
+      const snap2 = await getDocs(query(collection(db, "users"), where("email", "==", input.toLowerCase()), limit(5)));
+      matchedDocs = snap2.docs;
+    }
+  } else {
+    const uSnap = await getDoc(doc(db, "users", input));
+    if (uSnap.exists()) matchedDocs = [uSnap];
+  }
+  if (!matchedDocs.length) return null;
+  const d = matchedDocs[0];
+  const u = d.data() || {};
+  const gSnap = await getDoc(doc(db, "gameProfiles", d.id));
+  const g = gSnap.exists() ? gSnap.data() : {};
+  return {
+    uid: d.id,
+    email: u.email || "(미저장)",
+    displayName: u.name || "-",
+    schoolName: u.schoolName || "",
+    role: u.roleMirror || "student (Auth 클레임 별도)",
+    status: u.status || "active",
+    disabled: u.status === "suspended",
+    coins: Number(g.coins) || 0,
+    studyCoins: Number(g.studyCoins) || 0,
+    lv: Math.floor((Number(g.xp) || 0) / 100) + 1,
+    source: "firestore"
+  };
+}
+
+function renderLookupResult(u) {
+  const isBlaze = u.source === "blaze";
+  const badgeTxt = isBlaze ? "Auth 서버 조회 (Blaze)" : "Firestore 직접 조회 (Spark 호환)";
+  $("userSourceBadge").textContent = badgeTxt;
+  $("userLookupResult").innerHTML = `
+    <div class="row between mb-8"><b>${escapeHtml(u.displayName || "-")}</b> <span class="chip">${escapeHtml(badgeTxt)}</span></div>
+    <div>이메일: ${escapeHtml(u.email)} · UID: <code>${escapeHtml(u.uid)}</code></div>
+    <div>역할: <b>${escapeHtml(u.role)}</b> · 상태: <b>${u.disabled ? "정지" : "정상"}</b> · 게임코인: <b>${u.coins}</b> · 학습코인: <b>${u.studyCoins}</b> · Lv.${u.lv}</div>
+    <div class="row mt-8">
+      <button class="soft sm" id="fillTargetUidBtn" type="button">코인 대상 UID에 입력</button>
+      ${isBlaze && role === "super_admin" && u.uid !== currentUser.uid ? `<button class="danger sm" id="quickToggleSuspend" type="button">${u.disabled ? "정지 해제" : "계정 정지"}</button>` : `<span class="tiny">※ Auth 계정 정지·Custom Claims 변경은 Blaze(Cloud Functions) 전용</span>`}
+    </div>`;
+  const fillBtn = $("fillTargetUidBtn");
+  if (fillBtn) {
+    fillBtn.onclick = () => { $("targetUidInput").value = u.uid; toast("대상 UID가 입력되었습니다.", "ok"); };
+  }
+  const qBtn = $("quickToggleSuspend");
+  if (qBtn) {
+    qBtn.onclick = withButtonLock(qBtn, async () => {
+      if (!(await askConfirm("계정 상태 변경", `${u.email} 계정을 ${u.disabled ? "해제" : "정지"}할까요?`))) return;
+      try {
+        await httpsCallable(functions, "superSetUserStatus")({ targetUid: u.uid, suspended: !u.disabled, reason: "관리자 콘솔 처리" });
+        toast("계정 상태 변경 완료", "ok");
+        $("lookupUserBtn").click();
+      } catch (err) { toast(explainCallableError(err, "superSetUserStatus"), "err"); }
+    });
+  }
+}
+
 $("lookupUserBtn").onclick = withButtonLock($("lookupUserBtn"), async () => {
   const q = $("userLookupInput").value.trim();
-  if (!q) return;
-  try {
-    const res = (await httpsCallable(functions, "superLookupUser")({ query: q })).data;
-    const u = res.user;
-    $("userLookupResult").innerHTML = `
-      <b>${escapeHtml(u.displayName || "-")}</b> (${escapeHtml(u.email)}) · UID: <code>${escapeHtml(u.uid)}</code><br>
-      역할: <b>${escapeHtml(u.role)}</b> · 상태: <b>${u.disabled ? "정지" : "정상"}</b> · 게임코인: <b>${u.coins}</b> · 학습코인: <b>${u.studyCoins}</b> · Lv.${u.lv}
-      ${role === "super_admin" && u.uid !== currentUser.uid ? `<button class="danger sm" id="quickToggleSuspend" type="button" style="margin-left:8px">${u.disabled ? "정지 해제" : "계정 정지"}</button>` : ""}`;
-    const qBtn = $("quickToggleSuspend");
-    if (qBtn) {
-      qBtn.onclick = async () => {
-        if (!(await askConfirm("계정 상태 변경", `${u.email} 계정을 ${u.disabled ? "해제" : "정지"}할까요?`))) return;
-        try {
-          await httpsCallable(functions, "superSetUserStatus")({ targetUid: u.uid, suspended: !u.disabled, reason: "관리자 콘솔 처리" });
-          toast("계정 상태 변경 완료", "ok");
-          $("lookupUserBtn").click();
-        } catch (err) { toast(explainCallableError(err, "superSetUserStatus"), "err"); }
-      };
+  if (!q) return toast("이메일 또는 UID를 입력해 주세요.", "warn");
+  const sparkOnly = $("sparkDirectMode").checked;
+  $("userLookupResult").innerHTML = `<span class="spinner"></span> 조회 중...`;
+
+  if (!sparkOnly) {
+    try {
+      const res = (await httpsCallable(functions, "superLookupUser")({ query: q })).data;
+      renderLookupResult({ ...res.user, source: "blaze" });
+      return;
+    } catch (err) {
+      toast("Cloud Function 미연결 — Firestore 직접 조회(Spark 호환)로 전환합니다.", "warn");
     }
+  }
+  try {
+    const u = await lookupUserViaFirestore(q);
+    if (!u) {
+      $("userSourceBadge").textContent = "Firestore 직접 조회 (Spark 호환)";
+      $("userLookupResult").textContent = "일치하는 사용자가 없습니다. (이메일 조회는 신규 로그인/저장 이후부터 가능)";
+      return;
+    }
+    renderLookupResult(u);
   } catch (err) {
-    $("userLookupResult").textContent = explainCallableError(err, "superLookupUser");
+    $("userLookupResult").textContent = `Firestore 조회 실패: ${err.message || err}`;
   }
 });
 
 $("listUsersBtn").onclick = withButtonLock($("listUsersBtn"), async () => {
+  const sparkOnly = $("sparkDirectMode").checked;
+  $("userListBox").innerHTML = `<span class="spinner"></span> 목록 조회 중...`;
+  let rows = null;
+  let sourceLabel = "Firestore 직접 조회 (Spark 호환)";
+
+  if (!sparkOnly) {
+    try {
+      const res = (await httpsCallable(functions, "superListUsers")({ limit: 40 })).data;
+      rows = res.users || [];
+      sourceLabel = "Auth 서버 조회 (Blaze)";
+    } catch (_) {
+      toast("Cloud Function 미연결 — Firestore 직접 조회(Spark 호환)로 전환합니다.", "warn");
+    }
+  }
   try {
-    const res = (await httpsCallable(functions, "superListUsers")({ limit: 40 })).data;
-    const rows = res.users || [];
-    $("userListBox").innerHTML = `<table class="tbl"><thead><tr><th>이름</th><th>이메일</th><th>역할</th><th>상태</th><th>게임/학습 코인</th></tr></thead><tbody>` +
-      rows.map(u => `<tr><td>${escapeHtml(u.name || "-")}</td><td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.role)}</td><td>${u.disabled ? "정지" : "정상"}</td><td>${u.coins} / ${u.studyCoins}</td></tr>`).join("") +
+    if (!rows) {
+      const snap = await getDocs(query(collection(db, "users"), limit(50)));
+      rows = await Promise.all(snap.docs.map(async d => {
+        const u = d.data() || {};
+        const gSnap = await getDoc(doc(db, "gameProfiles", d.id));
+        const g = gSnap.exists() ? gSnap.data() : {};
+        return {
+          uid: d.id,
+          name: u.name || "-",
+          email: u.email || "(미저장)",
+          role: u.roleMirror || "student",
+          disabled: u.status === "suspended",
+          coins: Number(g.coins) || 0,
+          studyCoins: Number(g.studyCoins) || 0
+        };
+      }));
+    }
+    $("userSourceBadge").textContent = sourceLabel;
+    if (!rows.length) {
+      $("userListBox").textContent = "등록된 사용자가 없습니다.";
+      return;
+    }
+    $("userListBox").innerHTML = `<div class="tiny mb-8">출처: <b>${escapeHtml(sourceLabel)}</b> (${rows.length}명)</div>` +
+      `<table class="tbl"><thead><tr><th>이름</th><th>이메일</th><th>역할</th><th>상태</th><th>게임/학습 코인</th><th>UID</th></tr></thead><tbody>` +
+      rows.map(u => `<tr><td>${escapeHtml(u.name || "-")}</td><td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.role)}</td><td>${u.disabled ? "정지" : "정상"}</td><td>${u.coins} / ${u.studyCoins}</td><td><button class="ghost sm" data-pick-uid="${escapeHtml(u.uid)}" type="button">선택</button></td></tr>`).join("") +
       `</tbody></table>`;
+    $("userListBox").querySelectorAll("[data-pick-uid]").forEach(btn => {
+      btn.onclick = () => { $("targetUidInput").value = btn.dataset.pickUid; toast("대상 UID가 입력되었습니다.", "ok"); };
+    });
   } catch (err) {
-    $("userListBox").textContent = explainCallableError(err, "superListUsers");
+    $("userListBox").textContent = `사용자 목록 조회 실패: ${err.message || err}`;
   }
 });
 
@@ -2261,26 +3416,51 @@ $("resetAllCoinsBtn").onclick = withButtonLock($("resetAllCoinsBtn"), async () =
 $("adjustCoinBtn").onclick = withButtonLock($("adjustCoinBtn"), async () => {
   const targetUid = $("targetUidInput").value.trim();
   const coinType = $("coinTypeSel").value;
-  const delta = Number($("coinDeltaInput").value);
+  const delta = Math.trunc(Number($("coinDeltaInput").value));
   const reason = $("coinReasonInput").value.trim();
-  if (!targetUid || !delta || !reason) return toast("UID, 수량, 사유를 모두 입력해 주세요.", "warn");
+  if (!targetUid || !delta || !reason) return toast("UID, 수량(0 제외 정수), 사유를 모두 입력해 주세요.", "warn");
+  if (role !== "super_admin") return toast("최고관리자(super_admin) 권한이 필요합니다.", "err");
+
+  if (!$("sparkDirectMode").checked) {
+    try {
+      const res = (await httpsCallable(functions, "superAdjustUserCoins")({ targetUid, coinType, delta, reason })).data;
+      $("coinAdminResult").textContent = `[Blaze 서버 검증] ${res.coinType}: ${res.prev} → ${res.next}`;
+      loadAuditLogs();
+      return;
+    } catch (_) {
+      toast("Cloud Function 미연결 — Firestore 직접 조정(Spark 호환)으로 시도합니다.", "warn");
+    }
+  }
   try {
-    const res = (await httpsCallable(functions, "superAdjustUserCoins")({ targetUid, coinType, delta, reason })).data;
-    $("coinAdminResult").textContent = `[${res.coinType}] ${res.prev} → ${res.next}`;
-    loadAuditLogs();
+    const ref = doc(db, "gameProfiles", targetUid);
+    const snap = await getDoc(ref);
+    const prev = snap.exists() ? (Number(snap.data()[coinType]) || 0) : 0;
+    const next = Math.max(0, prev + delta);
+    await setDoc(ref, { [coinType]: next }, { merge: true });
+    $("coinAdminResult").textContent = `[Firestore 직접 조정 · Spark] ${coinType}: ${prev} → ${next} (※ 불변 adminAudit 로그는 Blaze 전용)`;
   } catch (err) {
-    $("coinAdminResult").textContent = explainCallableError(err, "superAdjustUserCoins");
+    $("coinAdminResult").textContent = `조정 실패: ${err.message || err}`;
   }
 });
 
 $("clearServerCacheBtn").onclick = withButtonLock($("clearServerCacheBtn"), async () => {
+  if (role !== "super_admin") return toast("최고관리자(super_admin) 권한이 필요합니다.", "err");
+  if (!$("sparkDirectMode").checked) {
+    try {
+      const res = (await httpsCallable(functions, "superClearServerCache")({ reason: "관리자 캐시 버전 갱신" })).data;
+      $("cacheAdminResult").textContent = `[Blaze 서버 검증] 서버 캐시 버전 갱신 완료: ${res.cacheVersion}`;
+      syncCacheVersion();
+      loadAuditLogs();
+      return;
+    } catch (_) {}
+  }
   try {
-    const res = (await httpsCallable(functions, "superClearServerCache")({ reason: "관리자 캐시 버전 갱신" })).data;
-    $("cacheAdminResult").textContent = `서버 캐시 버전 갱신 완료: ${res.cacheVersion}`;
+    const cacheVersion = `v7-${Date.now()}`;
+    await setDoc(doc(db, "cacheMeta", "app"), { cacheVersion, clearedBy: currentUser.uid, clearedAt: serverTimestamp() }, { merge: true });
+    $("cacheAdminResult").textContent = `[Firestore 직접 갱신 · Spark] cacheVersion: ${cacheVersion}`;
     syncCacheVersion();
-    loadAuditLogs();
   } catch (err) {
-    $("cacheAdminResult").textContent = explainCallableError(err, "superClearServerCache");
+    $("cacheAdminResult").textContent = `캐시 갱신 실패: ${err.message || err}`;
   }
 });
 
@@ -2293,7 +3473,7 @@ $("clearBrowserCacheBtn").onclick = withButtonLock($("clearBrowserCacheBtn"), as
 });
 
 $("clearAppTempBtn").onclick = () => {
-  Object.keys(localStorage).filter(k => k.startsWith("v7_tmp_")).forEach(k => localStorage.removeItem(k));
+  safeStorageKeys().filter(k => k.startsWith("v7_tmp_")).forEach(k => safeStorageRemove(k));
   $("cacheAdminResult").textContent = "내 앱 전용 임시 데이터(localStorage) 초기화 완료.";
 };
 
@@ -2395,6 +3575,9 @@ function renderAll() {
   loadMeal();
   loadWeather();
 }
+
+// Start non-blocking Firebase connection so login UI renders immediately
+initFirebase();
 </script>
 </body>
 </html>
